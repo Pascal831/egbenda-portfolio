@@ -107,7 +107,7 @@ export const profile = {
       { year: "2007", text: "Earned a B.Eng. (Hons) in Electrical and Electronic Engineering from Fourah Bay College, University of Sierra Leone" },
       { year: "2012", text: "Completed an M.Sc. in Information Technology with First Class at the University of Madras" },
       { year: "2016", text: "Became IT Service Team Lead at Socfin Agricultural Company, supporting 300+ users across multiple sites" },
-      { year: "2018", text: "Led application deployment and testing across 15+ remote offices for the Directorate of Science, Technology & Innovation" },
+      { year: "2018", text: "Led application deployment and testing across various remote offices for the Directorate of Science, Technology & Innovation" },
       { year: "2021", text: "Led IT service desk operations at the National Communications Authority and cut service disruptions by 25%" },
       { year: "2025", text: "Joined Acadia Healthcare in St. Paul, MN as an IT Support Technician" },
       { year: "2026", text: "Completed five Udacity Nanodegrees in AI and data, and earned CompTIA A+ and Security+" },
@@ -624,7 +624,7 @@ export const profile = {
       end: "2020",
       summary: "National technology agency under the Ministry of Communication, Technology & Innovation.",
       highlights: [
-        "Supported application deployment and acceptance testing across 15+ remote office locations.",
+        "Supported application deployment and acceptance testing across various remote office locations.",
         "Ran integration testing for new systems and documented results for IT leadership.",
         "Created job aids and knowledge base articles to support end users during system rollouts.",
       ],
