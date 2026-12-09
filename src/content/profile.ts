@@ -619,8 +619,9 @@ export const profile = {
       school: "University of Madras, Chennai, India",
     },
     {
-      degree: "B.Eng. in Electrical & Electronics Engineering",
+      degree: "B.Eng. (Hons) in Electrical and Electronic Engineering",
       school: "Fourah Bay College, University of Sierra Leone",
+      end: "2007",
     },
   ] satisfies Education[] as Education[],
 
@@ -667,8 +668,20 @@ export const profile = {
       date: "Aug 2026",
       href: "https://www.udacity.com/certificate/e/aebce4f4-9ce9-11f1-b3d5-fb01f598fe8e",
     },
-    { name: "CompTIA A+", issuer: "CompTIA" },
-    { name: "CompTIA Security+", issuer: "CompTIA" },
+    { name: "CompTIA A+", issuer: "CompTIA", date: "Feb 2026" },
+    { name: "CompTIA Security+", issuer: "CompTIA", date: "Jan 2026" },
+    {
+      name: "AWS Cloud Architect Nanodegree",
+      issuer: "Udacity",
+      date: "Jun 2020",
+      href: "https://confirm.udacity.com/GHCHDAFH",
+    },
+    {
+      name: "Cloud DevOps Engineer Nanodegree",
+      issuer: "Udacity",
+      date: "Jun 2020",
+      href: "https://confirm.udacity.com/FWGGUUHG",
+    },
   ] satisfies Credential[] as Credential[],
 
   achievements: [
