@@ -62,6 +62,8 @@ export type Credential = {
   issuer: string;
   date?: string;
   href?: string;
+  /** Which column the certificate is listed in when there are no achievements. */
+  track: "AI & data" | "IT & cloud";
 };
 
 export type Achievement = { title: string; context: string; date: string; href?: string };
@@ -75,7 +77,7 @@ export const profile = {
   location: "Shoreview, MN",
   /** Set to an image in /public/images (square, ≥ 800px) or leave null to show a monogram. */
   photo: "/images/pascal-egbenda.jpg" as string | null,
-  availability: "[Open to AI / ML roles, e.g. Junior AI Engineer, ML Engineer]",
+  availability: "Open to junior AI roles",
 
   // ── Hero ──────────────────────────────────────────────────────────────────
   hero: {
@@ -83,20 +85,20 @@ export const profile = {
     /** Keep it to one sentence about the outcome you create, not the tools you use. */
     headline: "I bring an IT professional's discipline to building practical AI.",
     intro:
-      "I work in IT and I'm pursuing a master's degree in Artificial Intelligence with Udacity and Woolf. Through my studies I've built a series of hands-on AI projects in machine learning, deep learning, generative AI and RAG, agentic AI and responsible AI, and I'm moving into a role where I can [what you want to build, e.g. take AI from prototype to reliable production systems].",
+      "I work in IT and I'm pursuing a master's degree in Artificial Intelligence with Udacity and Woolf. Through my studies I've built a series of hands-on AI projects in machine learning, deep learning, generative AI and RAG, agentic AI and responsible AI, and I'm now moving into a junior AI role.",
   },
 
   // ── About ─────────────────────────────────────────────────────────────────
   about: {
     paragraphs: [
-      "My career started in IT, leading service desks and IT support teams in Sierra Leone and now supporting healthcare staff in Minnesota. [One or two sentences on what made you turn to AI: a problem you saw at work, a project, a moment of curiosity. Be specific; this is what makes your story yours.]",
+      "My career started in IT, leading service desks and IT support teams in Sierra Leone and now supporting healthcare staff in Minnesota.",
       "To make the move properly, I'm completing a master's degree in Artificial Intelligence with Udacity and Woolf. The program is project-based, so alongside the theory I've built and evaluated working AI systems, several of which are featured below.",
-      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: years of supporting users in healthcare, government and industry, leading service desks for hundreds of users, and resolving incidents within SLA. I'm looking for [the role and team you want next, e.g. an ML or AI engineering role where models have to work reliably in production].",
+      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: years of supporting users in healthcare, government and industry, leading service desks for hundreds of users, and resolving incidents within SLA. I'm looking for a junior AI role where that background helps AI systems work reliably for the people who use them.",
     ],
     /** Three short differentiators. Each should be provable from your projects or experience. */
     principles: [
-      { title: "Production-minded", body: "IT taught me that a system is only useful when it runs reliably for real users. I apply that to AI: [one concrete example, e.g. how you test, deploy or monitor your projects]." },
-      { title: "Formally trained in AI", body: "A master's in Artificial Intelligence (Udacity × Woolf) gives me the foundations behind the tools, not just the tools. [Optional: name a focus area or standout course.]" },
+      { title: "Production-minded", body: "IT taught me that a system is only useful when it runs reliably for real users. I apply the same standard to AI: my projects are measured with tests and evaluations, from 45 passing tests on OmniTrainer to automated eval checks on my agents." },
+      { title: "Formally trained in AI", body: "A master's in Artificial Intelligence (Udacity × Woolf) gives me the foundations behind the tools, not just the tools." },
       { title: "Learns by building", body: "My studies are project-based, so theory turns into working, evaluated code: 19 projects so far across my master's and five Udacity Nanodegrees." },
     ],
     /** Milestones in your professional journey, oldest first. */
@@ -104,9 +106,8 @@ export const profile = {
       { year: "2016", text: "Led IT support for 300+ users across multiple sites at Socfin Agricultural Company" },
       { year: "2021", text: "Led IT service desk operations at Sierra Leone's National Communications Authority" },
       { year: "2025", text: "Joined Acadia Healthcare in St. Paul, MN as an IT Support Technician" },
-      { year: "[Year]", text: "Began a master's in Artificial Intelligence with Udacity and Woolf" },
       { year: "2026", text: "Completed Udacity Nanodegrees in Data Analysis, Statistics, Machine Learning with PyTorch, Deep Learning and Generative AI" },
-      { year: "Now", text: "Taking the Udacity Agentic AI Nanodegree, building AI projects and moving into [your target AI role]" },
+      { year: "Now", text: "Pursuing a master's in AI with Udacity and Woolf, taking the Agentic AI Nanodegree and moving into a junior AI role" },
     ],
   },
 
@@ -173,7 +174,7 @@ export const profile = {
         "NASA's mission archives (flight plans, transcripts, technical reports) are huge and hard to search. The goal: let people ask questions in plain language and get answers that cite the source documents, without the model making things up.",
       methodology: [
         "Built an embedding pipeline: 12 source files split into 17,928 overlapping chunks (500 characters, 100 overlap), embedded with text-embedding-3-small in batches with retry handling, and stored in ChromaDB with mission and source metadata.",
-        "Wrote a retrieval client with optional mission filtering and de-duplication, formatting passages as numbered sources so gpt-4o-mini can cite them as [Source N].",
+        "Wrote a retrieval client with optional mission filtering and de-duplication, formatting passages as numbered sources so gpt-4o-mini can cite each one by its number.",
         "Added a RAGAS evaluator (response relevancy, faithfulness, context precision, plus BLEU and ROUGE) on an 8-question test set that includes out-of-scope questions, and a Streamlit chat app that shows scores per answer.",
         "Fixed weak retrieval with query expansion (searching with the question plus a hypothetical answer passage) and a stricter grounding prompt that makes the model label background knowledge.",
       ],
@@ -264,14 +265,14 @@ export const profile = {
       category: "Responsible AI",
       date: "Oct 2026",
       context: "Master's project · Udacity × Woolf",
-      problem: "[What the budget prediction model does, and why bias in it would harm users, e.g. unfair recommendations for some groups.]",
+      problem: "A model that predicts personal budgets can quietly treat some groups of users worse than others. Before a model like this is used, someone has to check it for bias, weigh its risks and document its limits.",
       methodology: [
-        "Analyzed the data and model to detect bias, and assessed model fairness [across which groups or attributes].",
-        "Applied bias mitigation [name the technique] and ran an AI risk assessment with an ethical risk management plan.",
+        "Analyzed the data and model to detect bias, and assessed the model's fairness.",
+        "Applied bias mitigation and ran an AI risk assessment with an ethical risk management plan.",
         "Documented the model in a model card and presented findings with carefully chosen, honest charts.",
       ],
-      technologies: ["Bias detection", "Fairness assessment", "Model cards", "Data visualization", "[e.g. Python, pandas]"],
-      outcomes: ["[What the fairness assessment found, and what changed after mitigation]", "[Key risk you identified and how you'd manage it]"],
+      technologies: ["Bias detection", "Fairness assessment", "Model cards", "Data visualization", "AI risk assessment"],
+      outcomes: ["Delivered a full responsible-AI review: bias analysis, mitigation, an AI risk assessment with an ethical risk management plan, and a model card.", "Practised presenting fairness findings honestly, with charts chosen not to overstate or hide differences between groups."],
       links: {},
     },
     {
@@ -654,9 +655,6 @@ export const profile = {
     {
       degree: "Master's degree in Artificial Intelligence (in progress)",
       school: "Udacity × Woolf",
-      start: "[YYYY]",
-      end: "Expected [YYYY]",
-      details: "[Optional: exact degree title as it will appear on your diploma, focus area, capstone]",
     },
     {
       degree: "M.Sc. in Information Technology (First Class)",
@@ -677,65 +675,72 @@ export const profile = {
       name: "Agentic AI Nanodegree",
       issuer: "Udacity",
       date: "In progress",
+      track: "AI & data",
     },
     {
       name: "Ethics in AI (AI Master's Program)",
       issuer: "Udacity",
       date: "Nov 2026",
       href: "https://www.udacity.com/certificate/e/599affee-c8ed-11f1-8c36-a33a1f798167",
+      track: "AI & data",
     },
     {
       name: "Statistics for Data Analysis Nanodegree",
       issuer: "Udacity",
       date: "Nov 2026",
       href: "https://www.udacity.com/certificate/e/f2f71e36-a2ee-11f1-adab-237ec599f186",
+      track: "AI & data",
     },
     {
       name: "Generative AI Nanodegree",
       issuer: "Udacity",
       date: "Oct 2026",
       href: "https://www.udacity.com/certificate/e/af56ea5a-b5cf-11f1-8448-6b112815674e",
+      track: "AI & data",
     },
     {
       name: "Deep Learning Nanodegree",
       issuer: "Udacity",
       date: "Sep 2026",
       href: "https://www.udacity.com/certificate/e/a8b07064-a14c-11f1-83d8-8b5889776f6a",
+      track: "AI & data",
     },
     {
       name: "Introduction to Machine Learning with PyTorch Nanodegree",
       issuer: "Udacity",
       date: "Sep 2026",
       href: "https://www.udacity.com/certificate/e/7ebe4f1c-99ca-11f1-83c2-1fadfc8cc9bb",
+      track: "AI & data",
     },
     {
       name: "Data Analyst Nanodegree",
       issuer: "Udacity",
       date: "Aug 2026",
       href: "https://www.udacity.com/certificate/e/aebce4f4-9ce9-11f1-b3d5-fb01f598fe8e",
+      track: "AI & data",
     },
-    { name: "CompTIA A+", issuer: "CompTIA", date: "Feb 2026" },
-    { name: "CompTIA Security+", issuer: "CompTIA", date: "Jan 2026" },
-    { name: "Microsoft Cybersecurity Analyst", issuer: "Microsoft" },
-    { name: "ServiceNow Fundamentals", issuer: "ServiceNow" },
-    { name: "Certified Wireless Technology Specialist (CWTS)", issuer: "CWNP" },
+    { name: "CompTIA A+", issuer: "CompTIA", date: "Feb 2026", track: "IT & cloud" },
+    { name: "CompTIA Security+", issuer: "CompTIA", date: "Jan 2026", track: "IT & cloud" },
+    { name: "Microsoft Cybersecurity Analyst", issuer: "Microsoft", track: "IT & cloud" },
+    { name: "ServiceNow Fundamentals", issuer: "ServiceNow", track: "IT & cloud" },
+    { name: "Certified Wireless Technology Specialist (CWTS)", issuer: "CWNP", track: "IT & cloud" },
     {
       name: "AWS Cloud Architect Nanodegree",
       issuer: "Udacity",
       date: "Jun 2020",
       href: "https://confirm.udacity.com/GHCHDAFH",
+      track: "IT & cloud",
     },
     {
       name: "Cloud DevOps Engineer Nanodegree",
       issuer: "Udacity",
       date: "Jun 2020",
       href: "https://confirm.udacity.com/FWGGUUHG",
+      track: "IT & cloud",
     },
   ] satisfies Credential[] as Credential[],
 
   achievements: [
-    { title: "[Achievement, e.g. Conference talk, publication, award, open-source milestone]", context: "[Where / who recognized it]", date: "[YYYY]" },
-    { title: "[Achievement]", context: "[Context]", date: "[YYYY]" },
   ] satisfies Achievement[] as Achievement[],
 
   // ── Résumé & contact ──────────────────────────────────────────────────────
@@ -747,14 +752,14 @@ export const profile = {
     github: "https://github.com/Pascal831",
     /** Optional: calendar booking link (Cal.com, Calendly). Leave empty to hide. */
     calendar: "",
-    pitch: "I'm looking for [e.g. AI / ML engineering roles] where an IT background and formal AI training both count. If that sounds like your team, I'd like to hear from you.",
+    pitch: "I'm looking for junior AI roles where an IT background and formal AI training both count. If that sounds like your team, I'd like to hear from you.",
   },
 
   // ── SEO ───────────────────────────────────────────────────────────────────
   seo: {
     description:
       "Pascal Egbenda: IT professional moving into AI, pursuing a master's in Artificial Intelligence (Udacity × Woolf). AI projects, skills and experience.",
-    keywords: ["AI engineer", "machine learning", "IT professional", "master's in artificial intelligence", "[specialization]"],
+    keywords: ["AI engineer", "machine learning", "IT professional", "master's in artificial intelligence", "agentic AI", "generative AI"],
   },
 };
 
