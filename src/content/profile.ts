@@ -99,7 +99,7 @@ export const profile = {
   // ── About ─────────────────────────────────────────────────────────────────
   about: {
     paragraphs: [
-      "I've worked in IT since 2016: leading service desks in Sierra Leone for an agricultural company, the national ports authority, a technology agency and the telecom regulator, and since January 2025 supporting healthcare staff at Acadia Healthcare in St. Paul, MN.",
+      "I've worked in IT since 2016. In Sierra Leone I led service desks and support teams at Socfin Agricultural Company, the Sierra Leone Ports Authority, the Directorate of Science, Technology & Innovation and the National Communications Authority, the country's telecom regulator. Since January 2025 I've supported healthcare staff as an IT Support Technician at Acadia Healthcare in St. Paul, MN. Over those years my work grew from keeping systems running to deploying and testing new ones across various sites.",
       "My move into AI is not a departure from that career but an evolution of it. Building on my background in information technology, cloud computing, cybersecurity and digital transformation, I'm expanding into AI to develop intelligent, secure and impactful solutions to real-world problems. My aim is to bridge technology, human needs and organizational change through responsible AI: moving from managing technology to building intelligent systems that change how people live, work and solve problems.",
       "To make the move properly, I'm completing a master's in AI and finished five Udacity Nanodegrees in 2026. What I add to an AI team is production habits: measuring results honestly, testing before release, documenting clearly and explaining trade-offs to people who aren't technical.",
     ],
