@@ -91,9 +91,9 @@ export const profile = {
   // ── About ─────────────────────────────────────────────────────────────────
   about: {
     paragraphs: [
-      "My career started in IT, leading service desks and IT support teams in Sierra Leone and now supporting healthcare staff in Minnesota.",
-      "To make the move properly, I'm completing a master's degree in Artificial Intelligence with Udacity and Woolf. The program is project-based, so alongside the theory I've built and evaluated working AI systems, several of which are featured below.",
-      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: years of supporting users in healthcare, government and industry, leading service desks for hundreds of users, and resolving incidents within SLA. I'm looking for a junior AI role where that background helps AI systems work reliably for the people who use them.",
+      "I've worked in IT since 2016. In Sierra Leone I led service desks and support teams at Socfin Agricultural Company, the Sierra Leone Ports Authority, the national Directorate of Science, Technology & Innovation and the National Communications Authority, the country's telecom regulator. Since January 2025 I've supported healthcare staff as an IT Support Technician at Acadia Healthcare in St. Paul, MN. Over those years my work grew from keeping systems running to deploying and testing new ones across 15+ sites, and building AI systems is the natural next step.",
+      "To make that move properly, I'm completing a master's degree in Artificial Intelligence with Udacity and Woolf, and in 2026 I finished five Udacity Nanodegrees in machine learning, deep learning, generative AI, data analysis and statistics. The work is project-based: I've built and evaluated 19 projects spanning RAG, LLM fine-tuning, agentic AI, computer vision and responsible AI, several of which are featured below.",
+      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: years of supporting hundreds of users in healthcare, government and industry, resolving incidents within SLA, and cutting service disruptions by 25% through root cause analysis. I bring those production habits to AI: measuring results honestly, documenting clearly, testing before release and explaining trade-offs to non-technical people. I'm looking for a junior AI role where that combination helps AI systems work reliably for the people who use them.",
     ],
     /** Three short differentiators. Each should be provable from your projects or experience. */
     principles: [
@@ -103,10 +103,13 @@ export const profile = {
     ],
     /** Milestones in your professional journey, oldest first. */
     journey: [
-      { year: "2016", text: "Led IT support for 300+ users across multiple sites at Socfin Agricultural Company" },
-      { year: "2021", text: "Led IT service desk operations at Sierra Leone's National Communications Authority" },
+      { year: "2007", text: "Earned a B.Eng. (Hons) in Electrical and Electronic Engineering from Fourah Bay College, University of Sierra Leone" },
+      { year: "2012", text: "Completed an M.Sc. in Information Technology with First Class at the University of Madras" },
+      { year: "2016", text: "Became IT Service Team Lead at Socfin Agricultural Company, supporting 300+ users across multiple sites" },
+      { year: "2018", text: "Led application deployment and testing across 15+ remote offices for the Directorate of Science, Technology & Innovation" },
+      { year: "2021", text: "Led IT service desk operations at the National Communications Authority and cut service disruptions by 25%" },
       { year: "2025", text: "Joined Acadia Healthcare in St. Paul, MN as an IT Support Technician" },
-      { year: "2026", text: "Completed Udacity Nanodegrees in Data Analysis, Statistics, Machine Learning with PyTorch, Deep Learning and Generative AI" },
+      { year: "2026", text: "Completed five Udacity Nanodegrees in AI and data, and earned CompTIA A+ and Security+" },
       { year: "Now", text: "Pursuing a master's in AI with Udacity and Woolf, taking the Agentic AI Nanodegree and moving into a junior AI role" },
     ],
   },
