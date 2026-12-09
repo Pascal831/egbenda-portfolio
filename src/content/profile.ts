@@ -767,7 +767,7 @@ export const profile = {
   },
 };
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://egbenda.com").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://pascal.egbenda.com").replace(/\/$/, "");
 
 /** True when a string is still an unfilled [placeholder] or an empty value. */
 export function isPlaceholder(value?: string | null): boolean {
