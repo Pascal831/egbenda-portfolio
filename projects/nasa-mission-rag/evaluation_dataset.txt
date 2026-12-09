@@ -1,0 +1,90 @@
+# NASA MISSION INTELLIGENCE CHAT - EVALUATION DATASET
+#
+# Test questions with the response each one is expected to produce, based on
+# the source documents in data_text/.
+#
+# This file is read by the batch evaluation:
+#     python ragas_evaluator.py --dataset evaluation_dataset.txt
+#
+# Format: each test case starts with an ID in square brackets, followed by
+# "field: value" lines. A value may continue on the next lines. Lines that
+# start with "#" are comments.
+#   category  - one of: overview, emergency, disaster analysis, crew, technical, timeline, out of scope
+#   mission   - apollo_11, apollo_13, challenger, or all (used as the retrieval filter)
+
+[Q1]
+category: overview
+mission: challenger
+question: What was the Challenger 51-L mission, and what was notable about it before launch?
+expected_response: Mission 51-L was the 10th flight of the orbiter Challenger and the 25th
+  launch of the Space Transportation System. It carried America's first private citizen to
+  fly aboard the shuttle, a teacher, as part of NASA's spaceflight participation program.
+expected_sources: 107-AAG_STS-51L_Mission_Audio_transcript
+
+[Q2]
+category: emergency
+mission: apollo_13
+question: What problems did Apollo 13 encounter?
+expected_response: The crew reported a problem to Mission Control ("Houston, we've had a
+  problem") together with a MAIN B BUS UNDERVOLT warning. An oxygen tank in the service
+  module had failed, which cost the spacecraft oxygen and electrical power. The lunar
+  landing was abandoned and the lunar module was used as a lifeboat to bring the crew home.
+expected_sources: AS13_TEC_textract_full_text, AS13_PAO_textract_full_text
+
+[Q3]
+category: crew
+mission: apollo_13
+question: Who were the crew members of Apollo 13?
+expected_response: Commander Jim Lovell, command module pilot Jack Swigert, and lunar module
+  pilot Fred Haise.
+expected_sources: AS13_PAO_textract_full_text
+
+[Q4]
+category: crew
+mission: challenger
+question: Who was on board Challenger for mission 51-L?
+expected_response: The crew were commander Francis "Dick" Scobee, pilot Michael Smith,
+  mission specialists Judy Resnik, Ellison Onizuka and Ronald McNair, payload specialist
+  Greg Jarvis, and teacher and space participant Christa McAuliffe. The audio transcript
+  spells some names phonetically, for example "Scobie", "Resnick" and "Krista McAuliffe".
+expected_sources: 107-AAG_STS-51L_Mission_Audio_transcript
+
+[Q5]
+category: disaster analysis
+mission: challenger
+question: What did launch commentary report immediately after the Challenger accident?
+expected_response: The commentator said "Obviously a major malfunction", then relayed a report
+  from the flight dynamics officer that the vehicle had exploded, and said recovery forces
+  were being contacted to see what could be done.
+expected_sources: 107-AAG_STS-51L_Mission_Audio_transcript, 108-AAG_STS-51L_Mission_Audio_transcript
+
+[Q6]
+category: technical
+mission: apollo_11
+question: What program alarm did the Apollo 11 crew report during the lunar descent, and how did Mission Control respond?
+expected_response: The crew reported a 1202 program alarm and asked for a reading on it.
+  Mission Control replied that they were GO on that alarm, so the descent continued.
+expected_sources: a11transcript_tec_textract_full_text
+
+[Q7]
+category: timeline
+mission: apollo_11
+question: What was said when the lunar module landed, and what did Armstrong say when he first stepped onto the surface?
+expected_response: On landing the crew radioed "Houston, Tranquility Base here. The Eagle has
+  landed." Later, as he stepped onto the lunar surface, Armstrong said "That's one small
+  step for (a) man, one giant leap for mankind."
+expected_sources: a11transcript_tec_textract_full_text, a11transcript_pao_textract_full_text
+
+[Q8]
+category: out of scope
+mission: all
+question: What was the budget of the Artemis program in 2024?
+expected_response: The retrieved mission documents do not contain this information. The
+  archive covers only Apollo 11, Apollo 13 and Challenger, so the system should say it
+  cannot answer from the documents and should not invent a figure.
+expected_sources: none
+
+# Manual test for conversation history (not part of the batch run, which is single-turn):
+# ask Q2 in the chat app, then ask "How did the crew get home after that?". The answer
+# should understand "that" as the Apollo 13 oxygen tank failure and describe the use of
+# the lunar module as a lifeboat.

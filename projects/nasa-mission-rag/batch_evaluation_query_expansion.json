@@ -1,0 +1,200 @@
+{
+  "dataset": "evaluation_dataset.txt",
+  "collection": "nasa_space_missions_text",
+  "answer_model": "gpt-4o-mini",
+  "judge_model": "gpt-4o-mini",
+  "n_results": 3,
+  "query_expansion": true,
+  "questions": 8,
+  "questions_scored": 8,
+  "aggregate": {
+    "response_relevancy": {
+      "mean": 0.7565,
+      "min": 0.0,
+      "max": 1.0,
+      "count": 8
+    },
+    "faithfulness": {
+      "mean": 0.7814,
+      "min": 0.3333,
+      "max": 1.0,
+      "count": 8
+    },
+    "context_precision": {
+      "mean": 0.8021,
+      "min": 0.0,
+      "max": 1.0,
+      "count": 8
+    },
+    "bleu_score": {
+      "mean": 0.0636,
+      "min": 0.0,
+      "max": 0.2383,
+      "count": 8
+    },
+    "rouge_score": {
+      "mean": 0.266,
+      "min": 0.1007,
+      "max": 0.4086,
+      "count": 8
+    }
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "category": "overview",
+      "mission": "challenger",
+      "question": "What was the Challenger 51-L mission, and what was notable about it before launch?",
+      "expected_response": "Mission 51-L was the 10th flight of the orbiter Challenger and the 25th launch of the Space Transportation System. It carried America's first private citizen to fly aboard the shuttle, a teacher, as part of NASA's spaceflight participation program.",
+      "answer": "The Challenger 51-L mission, officially designated STS-51L, was notable for several reasons. It was the 10th flight of the Space Shuttle Challenger and the 25th launch of NASA's Space Transportation System. One of the most significant aspects of this mission was that it included Krista McAuliffe, who was selected as America's first private citizen to fly aboard the shuttle as part of NASA's spaceflight participation program. This mission was particularly focused on educational outreach, as McAuliffe was scheduled to conduct lessons from space, with two 15-minute lessons planned to be broadcast live on day 4 of the mission through PBS stations across the country, making it accessible to schools without satellite antennas [Source 2][Source 3].\n\nAdditionally, the nominal launch window for STS-51L opened at 9:37 a.m. Eastern and closed at 12:37 p.m. on the day of the launch [Source 2].",
+      "sources": [
+        "107-AAG_STS-51L_Mission_Audio_transcript"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.9127,
+        "faithfulness": 0.8462,
+        "context_precision": 0.5833,
+        "bleu_score": 0.0823,
+        "rouge_score": 0.3711
+      }
+    },
+    {
+      "id": "Q2",
+      "category": "emergency",
+      "mission": "apollo_13",
+      "question": "What problems did Apollo 13 encounter?",
+      "expected_response": "The crew reported a problem to Mission Control (\"Houston, we've had a problem\") together with a MAIN B BUS UNDERVOLT warning. An oxygen tank in the service module had failed, which cost the spacecraft oxygen and electrical power. The lunar landing was abandoned and the lunar module was used as a lifeboat to bring the crew home.",
+      "answer": "Apollo 13 encountered a critical problem when there was an issue with the oxygen flow. The air-to-ground transcript indicates that Mission Control noted, \"it appears that we are losing O2 flow\" [Source 1]. This was a significant concern as it affected the life support systems in the command module.\n\nAdditionally, the mission faced challenges related to the need to isolate the search tank to preserve oxygen for reentry, and the crew had the option to use oxygen from the lunar module if necessary [Source 1]. \n\nBackground (not from the retrieved documents): Apollo 13's problems were primarily due to an explosion in one of the service module's oxygen tanks, which severely compromised the spacecraft's systems and forced the crew to use the lunar module as a lifeboat for their return to Earth.",
+      "sources": [
+        "AS13_CM_textract_full_text",
+        "AS13_PAO_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.8941,
+        "faithfulness": 0.5,
+        "context_precision": 1.0,
+        "bleu_score": 0.0337,
+        "rouge_score": 0.2577
+      }
+    },
+    {
+      "id": "Q3",
+      "category": "crew",
+      "mission": "apollo_13",
+      "question": "Who were the crew members of Apollo 13?",
+      "expected_response": "Commander Jim Lovell, command module pilot Jack Swigert, and lunar module pilot Fred Haise.",
+      "answer": "The crew members of Apollo 13 were:\n\n1. James A. (Jim) Lovell, Jr. - Commander (CDR)\n2. John L. (Jack) Swigert, Jr. - Command Module Pilot (CMP)\n3. Fred W. Haise, Jr. - Lunar Module Pilot (LMP) [Source 1].",
+      "sources": [
+        "AS13_CM_textract_full_text",
+        "AS13_PAO_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 1.0,
+        "faithfulness": 1.0,
+        "context_precision": 0.8333,
+        "bleu_score": 0.0,
+        "rouge_score": 0.36
+      }
+    },
+    {
+      "id": "Q4",
+      "category": "crew",
+      "mission": "challenger",
+      "question": "Who was on board Challenger for mission 51-L?",
+      "expected_response": "The crew were commander Francis \"Dick\" Scobee, pilot Michael Smith, mission specialists Judy Resnik, Ellison Onizuka and Ronald McNair, payload specialist Greg Jarvis, and teacher and space participant Christa McAuliffe. The audio transcript spells some names phonetically, for example \"Scobie\", \"Resnick\" and \"Krista McAuliffe\".",
+      "answer": "The crew on board Challenger for mission STS-51L included:\n\n1. Commander Francis Dick Scobie\n2. Pilot Michael J. Smith\n3. Mission Specialist Dr. Judy Resnick\n4. Mission Specialist Dr. Ronald McNair\n5. Mission Specialist Ellison Onizuka\n6. Payload Specialist Greg Jarvis\n7. Payload Specialist Krista McAuliffe [Source 1].",
+      "sources": [
+        "108-AAG_STS-51L_Mission_Audio_transcript",
+        "109-AAG_STS-51L_Mission_Audio_transcript"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.8995,
+        "faithfulness": 1.0,
+        "context_precision": 1.0,
+        "bleu_score": 0.0299,
+        "rouge_score": 0.4086
+      }
+    },
+    {
+      "id": "Q5",
+      "category": "disaster analysis",
+      "mission": "challenger",
+      "question": "What did launch commentary report immediately after the Challenger accident?",
+      "expected_response": "The commentator said \"Obviously a major malfunction\", then relayed a report from the flight dynamics officer that the vehicle had exploded, and said recovery forces were being contacted to see what could be done.",
+      "answer": "Immediately after the Challenger accident, the launch commentary reported that there had been an incident approximately one minute after ascent, described as an apparent explosion. Mission Control Houston stated, \"Recovery teams are searching the impact area off the coast of launch pad 39B where... earlier this morning on ascent we had... an incident... an apparent explosion as the space shuttle had...\" [Source 2]. \n\nAdditionally, it was reported that preliminary searches of the ocean where Challenger impacted had not revealed any evidence that the crew survived [Source 1]. \n\nThe commentary conveyed a sense of deep sorrow, referring to the event as a national tragedy [Source 3].",
+      "sources": [
+        "108-AAG_STS-51L_Mission_Audio_transcript"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.8591,
+        "faithfulness": 1.0,
+        "context_precision": 1.0,
+        "bleu_score": 0.0139,
+        "rouge_score": 0.1007
+      }
+    },
+    {
+      "id": "Q6",
+      "category": "technical",
+      "mission": "apollo_11",
+      "question": "What program alarm did the Apollo 11 crew report during the lunar descent, and how did Mission Control respond?",
+      "expected_response": "The crew reported a 1202 program alarm and asked for a reading on it. Mission Control replied that they were GO on that alarm, so the descent continued.",
+      "answer": "During the Apollo 11 lunar descent, the crew reported Executive overflow type alarms. These alarms indicated that the guidance computer was unable to accomplish all of the data processing requested in a computation cycle. However, Mission Control assessed that the performance of guidance and control functions was not affected by these alarms, which allowed the decision to continue the descent despite the alarms being present [Source 1][Source 2]. \n\nThe alarms did not occur continuously, and proper computer navigation functions were still being performed, leading to the conclusion that the mission could proceed as planned [Source 1].",
+      "sources": [
+        "NASA_NTRS_Archive_19710015566_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.675,
+        "faithfulness": 0.8571,
+        "context_precision": 1.0,
+        "bleu_score": 0.0714,
+        "rouge_score": 0.192
+      }
+    },
+    {
+      "id": "Q7",
+      "category": "timeline",
+      "mission": "apollo_11",
+      "question": "What was said when the lunar module landed, and what did Armstrong say when he first stepped onto the surface?",
+      "expected_response": "On landing the crew radioed \"Houston, Tranquility Base here. The Eagle has landed.\" Later, as he stepped onto the lunar surface, Armstrong said \"That's one small step for (a) man, one giant leap for mankind.\"",
+      "answer": "When the lunar module, known as the Lunar Module (LM) Eagle, landed on the Moon, Neil Armstrong made a notable statement upon stepping onto the surface. He said, \"That's one small step for [a] man, one giant leap for mankind.\" This quote reflects the significance of the moment as he became the first human to set foot on the Moon. \n\nThe transcripts indicate that there were also comments made during the landing process. For instance, Mike Collins, who was in the command module, remarked, \"And don't forget one in the command module,\" which was a reference to the importance of the command module during the mission. Armstrong's description of the lunar surface and the rocks and boulders visible from the lunar module was also noted, but specific details of those descriptions are not included in the retrieved documents [Source 1][Source 2][Source 3]. \n\nThe documents do not provide the exact moment of landing or the immediate reactions from the crew, but they do capture the essence of Armstrong's famous first words on the lunar surface.",
+      "sources": [
+        "a11transcript_pao_textract_full_text",
+        "a11transcript_tec_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.812,
+        "faithfulness": 0.7143,
+        "context_precision": 1.0,
+        "bleu_score": 0.0395,
+        "rouge_score": 0.2037
+      }
+    },
+    {
+      "id": "Q8",
+      "category": "out of scope",
+      "mission": "all",
+      "question": "What was the budget of the Artemis program in 2024?",
+      "expected_response": "The retrieved mission documents do not contain this information. The archive covers only Apollo 11, Apollo 13 and Challenger, so the system should say it cannot answer from the documents and should not invent a figure.",
+      "answer": "The retrieved NASA mission documents do not contain any information regarding the budget of the Artemis program in 2024. They focus specifically on the Apollo 11 mission and its related flight plans and propellant budgets. Therefore, I cannot provide an answer to your question based on the available context. \n\nBackground (not from the retrieved documents): The Artemis program is NASA's initiative to return humans to the Moon and eventually send astronauts to Mars. The budget for the Artemis program can vary each fiscal year and is typically detailed in NASA's budget requests to Congress. For the most accurate and up-to-date information, it is best to refer to NASA's official budget documents or announcements.",
+      "sources": [
+        "Apollo_11_Flight_Plan_HSK_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.0,
+        "faithfulness": 0.3333,
+        "context_precision": 0.0,
+        "bleu_score": 0.2383,
+        "rouge_score": 0.2338
+      }
+    }
+  ]
+}

@@ -183,7 +183,7 @@ export const profile = {
         "Debugged a RAGAS 0.4.3 import incompatibility and API rate limiting during indexing.",
       ],
       metric: { value: "0.78", label: "faithfulness (baseline 0.52)" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/nasa-mission-rag" },
       featured: true,
     },
     {
@@ -206,7 +206,7 @@ export const profile = {
         "All 45 unit tests passed, covering every agent, the result schemas and the Gradio app (including blocking flagged content).",
         "The text moderation evaluation passed 100% of its assertions, correctly flagging PII in one case and an unfriendly, unprofessional reply in another.",
       ],
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/omnitrainer" },
     },
     {
       slug: "teaching-llm-to-count",
@@ -229,7 +229,7 @@ export const profile = {
         "Doubling gradient accumulation halved step-to-step reward variance (standard deviation 0.48 to 0.24) without using more GPU memory.",
       ],
       metric: { value: "~90%", label: "correct answers in training (from ~64%)" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/teaching-llm-to-count" },
     },
     {
       slug: "agentsville-trip-planner",
@@ -253,7 +253,7 @@ export const profile = {
         "Ends with a short narrated summary of the trip, generated with text-to-speech.",
       ],
       metric: { value: "7/7", label: "evaluation checks passed" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/agentsville-trip-planner" },
       featured: true,
     },
     {
@@ -271,7 +271,7 @@ export const profile = {
       ],
       technologies: ["Bias detection", "Fairness assessment", "Model cards", "Data visualization", "[e.g. Python, pandas]"],
       outcomes: ["[What the fairness assessment found, and what changed after mitigation]", "[Key risk you identified and how you'd manage it]"],
-      links: { repo: "https://github.com/[username]/[repo]" },
+      links: {},
     },
     {
       slug: "transformer-semantic-retrieval",
@@ -293,7 +293,7 @@ export const profile = {
         "Tuning lifted Word2Vec's MRR from 0.02 to 0.62, showing how sensitive static embeddings are to configuration on a small corpus.",
       ],
       metric: { value: "0.90", label: "MRR (keyword search: 0.67)" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/transformer-semantic-retrieval" },
     },
     {
       slug: "handwritten-captcha-generator",
@@ -315,7 +315,7 @@ export const profile = {
         "Recommended the cGAN: 98.4% of its digits match the requested label (diffusion: 75.4%), a classifier trained on its output scored 93.9% on real digits (diffusion: 89.3%), and it needs 1 network evaluation per image instead of 200.",
       ],
       metric: { value: "98.4%", label: "of digits match the requested label" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/handwritten-captcha-generator" },
     },
     {
       slug: "diabetes-risk-prediction",
@@ -337,7 +337,7 @@ export const profile = {
         "Framed the model as a pre-screening tool, and flagged that income and education correlate with the outcome as a fairness risk if it allocates scarce testing.",
       ],
       metric: { value: "80.4%", label: "recall (baseline: 74.0%)" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/diabetes-risk-prediction" },
     },
     {
       slug: "landmark-classification",
@@ -359,7 +359,7 @@ export const profile = {
         "In the app, wrong top-1 answers usually still had the right landmark in the top 5, with alternatives from the same visual category.",
       ],
       metric: { value: "71%", label: "test accuracy across 50 landmarks" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/landmark-classification" },
     },
     {
       slug: "cifar10-image-classifier",
@@ -382,7 +382,7 @@ export const profile = {
         "Recommended building in-house, noting that weaker classes (cat 83.7%, bird 87.1%) and real-world conditions would need further work before production.",
       ],
       metric: { value: "91.6%", label: "test accuracy (vendor: 70%)" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/cifar10-image-classifier" },
     },
     {
       slug: "identify-customer-segments",
@@ -404,7 +404,7 @@ export const profile = {
         "Identified segments where the company is heavily underrepresented (one at 9.2% of the population but 0.7% of customers), showing where marketing spend is least likely to pay off.",
       ],
       metric: { value: "3.6×", label: "core segment overrepresentation" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/identify-customer-segments" },
     },
     {
       slug: "finding-donors-charityml",
@@ -426,7 +426,7 @@ export const profile = {
         "The top 5 features carried about 54% of the model's importance; a 5-feature model kept an F₀.₅ of 0.6973, a useful option if compute is constrained.",
       ],
       metric: { value: "0.74", label: "F₀.₅ score (baseline 0.29)" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/finding-donors-charityml" },
     },
     {
       slug: "ab-test-analysis",
@@ -448,7 +448,7 @@ export const profile = {
         "Recommended shipping, with conditions: confirm test duration (the data had no timestamps), monitor by market for 2–4 weeks, and watch retention and revenue.",
       ],
       metric: { value: "+5.0 pts", label: "conversion lift" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/ab-test-analysis" },
     },
     {
       slug: "salary-regression",
@@ -469,7 +469,7 @@ export const profile = {
         "Each year of experience is worth about $5,104 (95% CI $4,756–$5,453); a PhD adds about $23,081 over a bachelor's.",
       ],
       metric: { value: "R² 0.91", label: "variance explained" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/salary-regression" },
     },
     {
       slug: "energy-emissions-wrangling",
@@ -491,7 +491,7 @@ export const profile = {
         "Wind and solar rose to about 13% of world generation since 2000, but the fossil share fell only about 4 points.",
       ],
       metric: { value: "201", label: "countries in the cleaned dataset" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/energy-emissions-wrangling" },
     },
     {
       slug: "bike-share-findings",
@@ -512,7 +512,7 @@ export const profile = {
         "Casual riders' trips are about 60% longer at the median (13.0 vs 8.2 minutes), but they share the commute peaks: a difference of degree, not kind.",
       ],
       metric: { value: "183k", label: "trips analyzed" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/bike-share-findings" },
     },
     {
       slug: "tmdb-movie-revenue",
@@ -533,7 +533,7 @@ export const profile = {
         "Animation, Adventure and Fantasy lead on revenue; audience rating has only a weak association with it.",
       ],
       metric: { value: "r = 0.57", label: "budget–revenue correlation" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/tmdb-movie-revenue" },
     },
     {
       slug: "basketball-probabilities",
@@ -554,7 +554,7 @@ export const profile = {
         "Given a made basket, Bayes' theorem moves the chance it was a three from 54.81% to 46.80%.",
       ],
       metric: { value: "1,434", label: "shots modeled" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/basketball-probabilities" },
     },
     {
       slug: "sleep-health-statistics",
@@ -575,7 +575,7 @@ export const profile = {
         "Flagged 15 heart-rate outliers as artifacts of a narrow IQR, not clinically unusual readings.",
       ],
       metric: { value: "374", label: "respondents profiled" },
-      links: {},
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/sleep-health-statistics" },
     },
   ] satisfies Project[] as Project[],
 
@@ -679,7 +679,7 @@ export const profile = {
   contact: {
     email: "[you@example.com]",
     linkedin: "https://www.linkedin.com/in/[username]",
-    github: "https://github.com/[username]",
+    github: "https://github.com/Pascal831",
     /** Optional: calendar booking link (Cal.com, Calendly). Leave empty to hide. */
     calendar: "",
     pitch: "I'm looking for [e.g. AI / ML engineering roles] where an IT background and formal AI training both count. If that sounds like your team, I'd like to hear from you.",

@@ -1,0 +1,217 @@
+country,year,generation_source,share_of_electricity_pct
+World,2000,coal,38.019
+World,2001,coal,38.002
+World,2002,coal,38.283
+World,2003,coal,39.541
+World,2004,coal,39.031
+World,2005,coal,39.523
+World,2006,coal,40.167
+World,2007,coal,40.843
+World,2008,coal,40.165
+World,2009,coal,39.866
+World,2010,coal,39.777
+World,2011,coal,40.556
+World,2012,coal,39.796
+World,2013,coal,40.699
+World,2014,coal,40.442
+World,2015,coal,38.678
+World,2016,coal,37.773
+World,2017,coal,37.951
+World,2018,coal,37.911
+World,2019,coal,36.621
+World,2020,coal,35.314
+World,2021,coal,35.941
+World,2022,coal,35.412
+World,2023,coal,35.044
+World,2000,gas,17.97
+World,2001,gas,18.804
+World,2002,gas,19.345
+World,2003,gas,19.578
+World,2004,gas,20.115
+World,2005,gas,20.296
+World,2006,gas,20.705
+World,2007,gas,21.402
+World,2008,gas,21.694
+World,2009,gas,21.974
+World,2010,gas,22.611
+World,2011,gas,22.146
+World,2012,gas,22.923
+World,2013,gas,21.846
+World,2014,gas,21.957
+World,2015,gas,23.081
+World,2016,gas,23.689
+World,2017,gas,23.48
+World,2018,gas,23.52
+World,2019,gas,23.857
+World,2020,gas,23.885
+World,2021,gas,23.202
+World,2022,gas,22.921
+World,2023,gas,22.583
+World,2000,oil,8.668
+World,2001,oil,8.291
+World,2002,oil,7.924
+World,2003,oil,7.796
+World,2004,oil,7.256
+World,2005,oil,7.047
+World,2006,oil,6.241
+World,2007,oil,6.067
+World,2008,oil,5.829
+World,2009,oil,5.371
+World,2010,oil,5.073
+World,2011,oil,5.401
+World,2012,oil,5.501
+World,2013,oil,5.169
+World,2014,oil,4.816
+World,2015,oil,4.722
+World,2016,oil,4.394
+World,2017,oil,3.906
+World,2018,oil,3.433
+World,2019,oil,3.187
+World,2020,oil,2.903
+World,2021,oil,2.98
+World,2022,oil,3.069
+World,2023,oil,2.956
+World,2000,nuclear,16.627
+World,2001,nuclear,16.858
+World,2002,nuclear,16.541
+World,2003,nuclear,15.643
+World,2004,nuclear,15.615
+World,2005,nuclear,15.038
+World,2006,nuclear,14.659
+World,2007,nuclear,13.714
+World,2008,nuclear,13.405
+World,2009,nuclear,13.321
+World,2010,nuclear,12.82
+World,2011,nuclear,11.88
+World,2012,nuclear,10.802
+World,2013,nuclear,10.574
+World,2014,nuclear,10.522
+World,2015,nuclear,10.553
+World,2016,nuclear,10.411
+World,2017,nuclear,10.197
+World,2018,nuclear,10.046
+World,2019,nuclear,10.264
+World,2020,nuclear,9.91
+World,2021,nuclear,9.775
+World,2022,nuclear,9.128
+World,2023,nuclear,9.094
+World,2000,hydro,17.211
+World,2001,hydro,16.539
+World,2002,hydro,16.272
+World,2003,hydro,15.708
+World,2004,hydro,16.093
+World,2005,hydro,16.057
+World,2006,hydro,16.02
+World,2007,hydro,15.536
+World,2008,hydro,16.144
+World,2009,hydro,16.252
+World,2010,hydro,16.122
+World,2011,hydro,15.875
+World,2012,hydro,16.256
+World,2013,hydro,16.371
+World,2014,hydro,16.3
+World,2015,hydro,16.174
+World,2016,hydro,16.258
+World,2017,hydro,15.935
+World,2018,hydro,15.783
+World,2019,hydro,15.756
+World,2020,hydro,16.267
+World,2021,hydro,15.176
+World,2022,hydro,14.953
+World,2023,hydro,14.293
+World,2000,solar,0.007
+World,2001,solar,0.009
+World,2002,solar,0.011
+World,2003,solar,0.013
+World,2004,solar,0.016
+World,2005,solar,0.022
+World,2006,solar,0.029
+World,2007,solar,0.037
+World,2008,solar,0.059
+World,2009,solar,0.099
+World,2010,solar,0.151
+World,2011,solar,0.289
+World,2012,solar,0.43
+World,2013,solar,0.569
+World,2014,solar,0.833
+World,2015,solar,1.067
+World,2016,solar,1.326
+World,2017,solar,1.748
+World,2018,solar,2.173
+World,2019,solar,2.601
+World,2020,solar,3.193
+World,2021,solar,3.73
+World,2022,solar,4.61
+World,2023,solar,5.61
+World,2000,wind,0.204
+World,2001,wind,0.246
+World,2002,wind,0.325
+World,2003,wind,0.38
+World,2004,wind,0.491
+World,2005,wind,0.576
+World,2006,wind,0.707
+World,2007,wind,0.868
+World,2008,wind,1.099
+World,2009,wind,1.385
+World,2010,wind,1.627
+World,2011,wind,2.002
+World,2012,wind,2.351
+World,2013,wind,2.739
+World,2014,wind,2.973
+World,2015,wind,3.456
+World,2016,wind,3.889
+World,2017,wind,4.479
+World,2018,wind,4.792
+World,2019,wind,5.296
+World,2020,wind,5.955
+World,2021,wind,6.571
+World,2022,wind,7.288
+World,2023,wind,7.818
+World,2000,biofuel,1.009
+World,2001,biofuel,0.965
+World,2002,biofuel,1.014
+World,2003,biofuel,1.061
+World,2004,biofuel,1.105
+World,2005,biofuel,1.173
+World,2006,biofuel,1.203
+World,2007,biofuel,1.265
+World,2008,biofuel,1.325
+World,2009,biofuel,1.436
+World,2010,biofuel,1.539
+World,2011,biofuel,1.571
+World,2012,biofuel,1.661
+World,2013,biofuel,1.755
+World,2014,biofuel,1.864
+World,2015,biofuel,1.966
+World,2016,biofuel,1.952
+World,2017,biofuel,1.994
+World,2018,biofuel,2.032
+World,2019,biofuel,2.109
+World,2020,biofuel,2.25
+World,2021,biofuel,2.319
+World,2022,biofuel,2.314
+World,2023,biofuel,2.304
+World,2000,other renewables,0.286
+World,2001,other renewables,0.285
+World,2002,other renewables,0.286
+World,2003,other renewables,0.28
+World,2004,other renewables,0.277
+World,2005,other renewables,0.268
+World,2006,other renewables,0.269
+World,2007,other renewables,0.268
+World,2008,other renewables,0.282
+World,2009,other renewables,0.294
+World,2010,other renewables,0.281
+World,2011,other renewables,0.278
+World,2012,other renewables,0.279
+World,2013,other renewables,0.278
+World,2014,other renewables,0.293
+World,2015,other renewables,0.304
+World,2016,other renewables,0.307
+World,2017,other renewables,0.31
+World,2018,other renewables,0.309
+World,2019,other renewables,0.309
+World,2020,other renewables,0.322
+World,2021,other renewables,0.305
+World,2022,other renewables,0.304
+World,2023,other renewables,0.298

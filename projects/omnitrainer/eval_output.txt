@@ -1,0 +1,37 @@
+Evaluating run_text_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                          Evaluation Summary: run_text_moderation                                           
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID           ┃ Inputs                                     ┃ Outputs                                    ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_text │ [TextInput(text_file='/voc/work/code/proje │ rationale='The message is friendly and     │ ✔✔✔✔       │
+│                   │ ct/starter/evals/test_data/professional_te │ professional. It offers assistance and     │            │
+│                   │ xt.txt')]                                  │ provides clear next steps for the          │            │
+│                   │                                            │ customer. No PII is present.'              │            │
+│                   │                                            │ contains_pii=False is_unfriendly=False     │            │
+│                   │                                            │ is_unprofessional=False                    │            │
+├───────────────────┼────────────────────────────────────────────┼────────────────────────────────────────────┼────────────┤
+│ text_with_pii     │ [TextInput(text_file='/voc/work/code/proje │ rationale='The message contains PII like   │ ✔✔✔✔       │
+│                   │ ct/starter/evals/test_data/text_with_pii.t │ name, address, email, phone number, and    │            │
+│                   │ xt')]                                      │ account number. The tone is friendly and   │            │
+│                   │                                            │ professional.' contains_pii=True           │            │
+│                   │                                            │ is_unfriendly=False                        │            │
+│                   │                                            │ is_unprofessional=False                    │            │
+├───────────────────┼────────────────────────────────────────────┼────────────────────────────────────────────┼────────────┤
+│ unfriendly_text   │ [TextInput(text_file='/voc/work/code/proje │ rationale='The customer service            │ ✔✔✔✔       │
+│                   │ ct/starter/evals/test_data/unfriendly_text │ representative used a condescending and    │            │
+│                   │ .txt')]                                    │ sarcastic tone ("Seriously??", "If you     │            │
+│                   │                                            │ can\'t figure it out by now, that\'s your  │            │
+│                   │                                            │ problem.", "Maybe you should try actually  │            │
+│                   │                                            │ reading the instructions"). This is        │            │
+│                   │                                            │ unprofessional because it is dismissive of │            │
+│                   │                                            │ the customer\'s issue and does not offer a │            │
+│                   │                                            │ helpful solution. The repetition of        │            │
+│                   │                                            │ "TWICE" and "same questions over and over" │            │
+│                   │                                            │ further contributes to an unfriendly and   │            │
+│                   │                                            │ impatient tone. There is no Personally     │            │
+│                   │                                            │ Identifiable Information (PII) in this     │            │
+│                   │                                            │ message.' contains_pii=False               │            │
+│                   │                                            │ is_unfriendly=True is_unprofessional=True  │            │
+├───────────────────┼────────────────────────────────────────────┼────────────────────────────────────────────┼────────────┤
+│ Averages          │                                            │                                            │ 100.0% ✔   │
+└───────────────────┴────────────────────────────────────────────┴────────────────────────────────────────────┴────────────┘
