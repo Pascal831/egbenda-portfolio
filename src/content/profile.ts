@@ -745,7 +745,7 @@ export const profile = {
 
   // ── Résumé & contact ──────────────────────────────────────────────────────
   /** Replace /public/resume.pdf with your own file (keep the same name or update this path). */
-  resume: { href: "/resume.pdf", updated: "[Month YYYY]" },
+  resume: { href: "/resume.pdf", updated: "December 2026" },
 
   contact: {
     email: "pegbenda1@gmail.com",
