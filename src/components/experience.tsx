@@ -38,13 +38,15 @@ export function Experience() {
 
       <Reveal>
         <h3 className="mt-16 font-mono text-xs uppercase tracking-[0.2em] text-subtle">Education</h3>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+        <ul className={`mt-6 grid gap-4 ${profile.education.length % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {profile.education.map((e, i) => (
             <li key={i} className="rounded-2xl border border-line bg-elevated p-6">
-              <p className="font-mono text-xs text-subtle">
-                {e.start} – {e.end}
-              </p>
-              <p className="mt-2 font-medium">{e.degree}</p>
+              {(e.start || e.end) && (
+                <p className="mb-2 font-mono text-xs text-subtle">
+                  {[e.start, e.end].filter(Boolean).join(" – ")}
+                </p>
+              )}
+              <p className="font-medium">{e.degree}</p>
               <p className="text-sm text-muted">{e.school}</p>
               {e.details && <p className="mt-3 text-sm text-subtle">{e.details}</p>}
             </li>

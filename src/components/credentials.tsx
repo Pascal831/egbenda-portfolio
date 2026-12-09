@@ -17,7 +17,7 @@ export function Credentials() {
                 <div>
                   <p className="font-medium">{c.name}</p>
                   <p className="text-sm text-muted">
-                    {c.issuer} · {c.date}
+                    {[c.issuer, c.date].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 {c.href && (

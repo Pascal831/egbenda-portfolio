@@ -52,15 +52,15 @@ export type Experience = {
 export type Education = {
   degree: string;
   school: string;
-  start: string;
-  end: string;
+  start?: string;
+  end?: string;
   details?: string;
 };
 
 export type Credential = {
   name: string;
   issuer: string;
-  date: string;
+  date?: string;
   href?: string;
 };
 
@@ -615,10 +615,12 @@ export const profile = {
       details: "[Optional: exact degree title as it will appear on your diploma, focus area, capstone]",
     },
     {
-      degree: "[Earlier degree or diploma, if any]",
-      school: "[Institution]",
-      start: "[YYYY]",
-      end: "[YYYY]",
+      degree: "Master's degree in Information Technology",
+      school: "University of Madras, Chennai, India",
+    },
+    {
+      degree: "B.Eng. in Electrical & Electronics Engineering",
+      school: "Fourah Bay College, University of Sierra Leone",
     },
   ] satisfies Education[] as Education[],
 
@@ -665,6 +667,8 @@ export const profile = {
       date: "Aug 2026",
       href: "https://www.udacity.com/certificate/e/aebce4f4-9ce9-11f1-b3d5-fb01f598fe8e",
     },
+    { name: "CompTIA A+", issuer: "CompTIA" },
+    { name: "CompTIA Security+", issuer: "CompTIA" },
   ] satisfies Credential[] as Credential[],
 
   achievements: [
