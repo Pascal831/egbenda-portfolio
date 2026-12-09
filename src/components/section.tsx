@@ -1,11 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type SectionProps = {
   id: string;
-  index: string;
+  /** Kept for compatibility; section numbers are no longer shown. */
+  index?: string;
   eyebrow: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
@@ -13,29 +11,32 @@ type SectionProps = {
   children: React.ReactNode;
 };
 
-/** Consistent section shell: numbered eyebrow, heading, intro, then content. */
-export function Section({ id, index, eyebrow, title, intro, className, children }: SectionProps) {
+/** Consistent section shell: eyebrow, serif heading, intro, then content. */
+export function Section({ id, eyebrow, title, intro, className, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative py-24 sm:py-32", className)}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative py-16 sm:py-24", className)}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            <span className="text-subtle">{index}</span>
-            <span className="h-px w-8 bg-line" aria-hidden />
+          <p className="flex items-center gap-3 text-sm font-medium uppercase tracking-[0.14em] text-accent">
+            <span className="h-px w-8 bg-accent/40" aria-hidden />
             {eyebrow}
           </p>
-          <h2 id={`${id}-title`} className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h2 id={`${id}-title`} className="mt-4 max-w-3xl font-display text-[2rem] leading-[1.12] tracking-tight text-balance sm:text-5xl sm:leading-[1.08]">
             {title}
           </h2>
-          {intro && <p className="mt-4 max-w-2xl text-pretty text-muted">{intro}</p>}
+          {intro && <p className="mt-4 max-w-2xl text-lg text-pretty text-muted">{intro}</p>}
         </Reveal>
-        <div className="mt-12 sm:mt-16">{children}</div>
+        <div className="mt-10 sm:mt-14">{children}</div>
       </div>
     </section>
   );
 }
 
-/** Fades content up once as it enters the viewport. */
+/**
+ * Fades content up once as it enters the viewport. Pure CSS plus one shared
+ * IntersectionObserver (see RevealObserver), so it costs almost no JavaScript.
+ * Content stays visible when JavaScript is off or motion is reduced.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -46,15 +47,9 @@ export function Reveal({
   className?: string;
 }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className={cn("reveal", className)} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -63,7 +58,7 @@ export function Tag({ children, className }: { children: React.ReactNode; classN
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] leading-none text-muted",
+        "inline-flex items-center rounded-full border border-line bg-elevated px-2.5 py-1 font-mono text-[13px] leading-none text-muted",
         className,
       )}
     >

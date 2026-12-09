@@ -1,9 +1,9 @@
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
+import { FeaturedWork } from "@/components/projects";
 import { About } from "@/components/about";
-import { Expertise } from "@/components/expertise";
-import { Projects } from "@/components/projects";
 import { Experience } from "@/components/experience";
+import { Expertise } from "@/components/expertise";
 import { Credentials } from "@/components/credentials";
 import { Resume } from "@/components/resume";
 import { Contact } from "@/components/contact";
@@ -17,10 +17,10 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero />
+        <FeaturedWork />
         <About />
-        <Expertise />
-        <Projects />
         <Experience />
+        <Expertise />
         <Credentials />
         <Resume />
         <Contact />

@@ -1,6 +1,6 @@
 # AI Portfolio
 
-A personal portfolio for an AI professional, built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS 4** and **Framer Motion**.
+A personal portfolio for an AI professional, built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS 4**. Headings use Instrument Serif; text uses Geist.
 
 Every piece of personal content lives in one file, `src/content/profile.ts`. Anything in `[square brackets]` is a placeholder. Nothing in this template is a real credential or achievement.
 
@@ -18,7 +18,11 @@ ai-portfolio/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx       ← fonts, SEO metadata, theme bootstrapping, skip link
-│   │   ├── page.tsx         ← section order
+│   │   ├── page.tsx         ← home page section order
+│   │   ├── work/page.tsx    ← /work: every project, with filters
+│   │   ├── work/[slug]/page.tsx ← one case-study page per project
+│   │   ├── fonts/           ← Instrument Serif (OFL licence)
+│   │   ├── apple-icon.tsx   ← iPhone home-screen icon
 │   │   ├── globals.css      ← design tokens (colors) for light and dark themes
 │   │   ├── opengraph-image.tsx  ← social share card generated at build time
 │   │   ├── sitemap.ts / robots.ts
@@ -26,12 +30,11 @@ ai-portfolio/
 │   │   └── not-found.tsx
 │   ├── components/
 │   │   ├── navbar.tsx       ← sticky nav, active-section highlight, mobile menu
-│   │   ├── hero.tsx         ← intro, CTAs, headline metrics
-│   │   ├── neural-field.tsx ← subtle animated node-graph background (canvas)
+│   │   ├── hero.tsx         ← name, intro, CTAs, three hand-picked results (hero.highlights)
 │   │   ├── about.tsx        ← bio, journey timeline, differentiators
 │   │   ├── expertise.tsx    ← specializations + grouped skills
-│   │   ├── projects.tsx     ← filterable, interactive project cards
-│   │   ├── project-dialog.tsx  ← accessible case-study modal
+│   │   ├── projects.tsx     ← featured work (home) and the /work grid; featuredSlugs in profile.ts
+│   │   ├── case-study.tsx   ← the case-study page layout
 │   │   ├── experience.tsx   ← work history + education
 │   │   ├── credentials.tsx  ← certifications + achievements
 │   │   ├── resume.tsx       ← résumé download band
@@ -107,7 +110,7 @@ Also buy the `.com` if you pick another extension and redirect it, match the han
 
 ## 6. What's built in
 
-- **Accessibility:** skip link, semantic landmarks and headings, keyboard-operable everything, visible focus rings, native `<dialog>` for case studies (focus trap, Escape, focus return), `aria-current` on the active nav item, `aria-pressed` on filters, live region for "copied", and full support for *reduce motion* (animations and the canvas stop).
+- **Accessibility:** skip link, semantic landmarks and headings, keyboard-operable everything, visible focus rings, a real page per case study, `aria-current` on the active nav item, `aria-pressed` on filters, live region for "copied", and full support for *reduce motion* (scroll animations are turned off).
 - **SEO:** title and description, Open Graph and Twitter cards, a generated social image, canonical URL, `sitemap.xml`, `robots.txt`, and schema.org `Person` JSON-LD.
 - **Performance:** the page is statically prerendered; fonts are self-hosted (no third-party requests); `next/image` serves AVIF/WebP; the background canvas pauses off-screen.
 - **Security:** no backend, no form, no third-party scripts; security headers (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy); external links use `rel="noopener noreferrer"`; JSON-LD is escaped.

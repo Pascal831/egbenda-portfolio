@@ -1,46 +1,55 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { profile, siteUrl } from "@/content/profile";
-import { MotionProvider } from "@/components/motion-provider";
+import { RevealObserver } from "@/components/motion-provider";
 import "./globals.css";
 
-const title = `${profile.name} · ${profile.title}`;
+// Instrument Serif (SIL Open Font License, see fonts/InstrumentSerif-OFL.txt) for display headings.
+const display = localFont({
+  src: "./fonts/InstrumentSerif-Regular.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-instrument",
+  fallback: ["Georgia", "serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: `%s · ${profile.name}` },
+  title: { default: profile.seo.title, template: `%s · ${profile.name}` },
   description: profile.seo.description,
-  keywords: profile.seo.keywords,
-  authors: [{ name: profile.name, url: siteUrl }],
+  authors: [{ name: profile.name, url: `${siteUrl}/` }],
   creator: profile.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
-    url: siteUrl,
-    title,
+    url: `${siteUrl}/`,
+    title: profile.seo.title,
     description: profile.seo.description,
     siteName: profile.name,
   },
-  twitter: { card: "summary_large_image", title, description: profile.seo.description },
+  twitter: { card: "summary_large_image", title: profile.seo.title, description: profile.seo.description },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#07080b" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0c10" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-// Runs before paint so the saved or system theme applies with no flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){document.documentElement.classList.add('dark')}})();`;
+// Runs before paint so the saved or system theme applies with no flash. The `js` class lets
+// reveal animations hide content only when JavaScript is running.
+const themeScript = `(function(){var e=document.documentElement;e.classList.add('js');try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;e.classList.toggle('dark',d);}catch(x){e.classList.add('dark')}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -51,7 +60,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        {children}
+        <RevealObserver />
       </body>
     </html>
   );

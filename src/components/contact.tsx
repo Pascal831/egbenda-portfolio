@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { profile, isPlaceholder } from "@/content/profile";
 import { Reveal, Section } from "./section";
-import { ArrowUpRight, Calendar, Check, Copy, GitHub, Mail, MapPin } from "./icons";
+import { ArrowUpRight, Calendar, Check, Copy, Download, GitHub, Mail, MapPin } from "./icons";
 import { SmartLink } from "./smart-link";
 
 export function Contact() {
@@ -24,20 +24,20 @@ export function Contact() {
   const channels: { label: string; detail: string; href?: string; icon: (p: React.SVGProps<SVGSVGElement>) => React.ReactNode }[] = [
     { label: "GitHub", detail: "Code and open source", href: contact.github, icon: GitHub },
     ...(!isPlaceholder(profile.location) ? [{ label: "Based in", detail: profile.location, icon: MapPin }] : []),
+    { label: "Résumé", detail: `PDF · Updated ${profile.resume.updated}`, href: profile.resume.href, icon: Download },
     ...(contact.calendar ? [{ label: "Book a call", detail: "30-minute intro", href: contact.calendar, icon: Calendar }] : []),
   ];
 
   return (
     <Section
       id="contact"
-      index="06"
       eyebrow="Contact"
-      title={<>Let&apos;s build something <span className="text-accent">worth measuring.</span></>}
+      title={<>Hiring for a junior AI role? <span className="text-accent">Let&apos;s talk.</span></>}
       intro={contact.pitch}
     >
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         <Reveal>
-          <div className="flex h-full flex-col justify-between gap-10 rounded-3xl border border-line bg-elevated p-8 sm:p-10">
+          <div className="flex h-full flex-col justify-between gap-10 rounded-2xl border border-line bg-elevated p-8 sm:p-10">
             <div>
               <p className="flex items-center gap-2 text-sm text-muted">
                 <Mail className="text-accent" /> Email is the fastest way to reach me
@@ -74,13 +74,13 @@ export function Contact() {
                 {c.href ? (
                   <SmartLink
                     href={c.href}
-                    className="group flex items-center justify-between rounded-3xl border border-line bg-elevated p-6 transition-colors hover:border-accent/60"
+                    className="group flex items-center justify-between rounded-2xl border border-line bg-elevated p-6 transition-colors hover:border-accent/60"
                   >
                     <ChannelBody {...c} />
                     <ArrowUpRight className="text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                   </SmartLink>
                 ) : (
-                  <div className="flex items-center rounded-3xl border border-line bg-elevated p-6">
+                  <div className="flex items-center rounded-2xl border border-line bg-elevated p-6">
                     <ChannelBody {...c} />
                   </div>
                 )}

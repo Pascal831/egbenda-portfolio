@@ -29,6 +29,8 @@ export type Project = {
   links: { repo?: string; demo?: string; paper?: string };
   /** Optional screenshot in /public/images, e.g. "/images/project-1.png" (1600×1000 recommended). */
   image?: string;
+  /** Describes what the screenshot shows, for screen readers. */
+  imageAlt?: string;
   featured?: boolean;
   /** When it was completed, e.g. "Nov 2026". */
   date?: string;
@@ -73,7 +75,7 @@ export const profile = {
   name: "Pascal Egbenda",
   /** Short form used in the navbar logo and monogram. */
   initials: "PE",
-  title: "IT Professional · AI Practitioner",
+  title: "AI Practitioner · LLM Apps, RAG & Agents",
   location: "Shoreview, MN",
   /** Set to an image in /public/images (square, ≥ 800px) or leave null to show a monogram. */
   photo: "/images/pascal-egbenda.jpg" as string | null,
@@ -81,26 +83,31 @@ export const profile = {
 
   // ── Hero ──────────────────────────────────────────────────────────────────
   hero: {
-    eyebrow: "IT → AI · Master's in Artificial Intelligence (in progress)",
+    eyebrow: "AI Practitioner · Master's in AI (in progress) · 10 years in IT",
     /** Keep it to one sentence about the outcome you create, not the tools you use. */
-    headline: "I bring an IT professional's discipline to building practical AI.",
+    headline: "Practical AI, built with an IT professional's discipline.",
     intro:
-      "I work in IT and I'm pursuing a master's degree in Artificial Intelligence with Udacity and Woolf. Through my studies I've built a series of hands-on AI projects in machine learning, deep learning, generative AI and RAG, agentic AI and responsible AI, and I'm now moving into a junior AI role.",
+      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 19 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for a junior AI role.",
+    /** Three hand-picked results for the hero, each linking to its case study. */
+    highlights: [
+      { slug: "nasa-mission-rag", value: "0.52 → 0.78", label: "answers grounded in their sources (faithfulness)" },
+      { slug: "transformer-semantic-retrieval", value: "0.67 → 0.90", label: "search ranking vs keyword search (MRR)" },
+      { slug: "cifar10-image-classifier", value: "70% → 91.6%", label: "image accuracy vs the vendor's model" },
+    ],
   },
 
   // ── About ─────────────────────────────────────────────────────────────────
   about: {
     paragraphs: [
-      "I've worked in IT since 2016. In Sierra Leone I led service desks and support teams at Socfin Agricultural Company, the Sierra Leone Ports Authority, the national Directorate of Science, Technology & Innovation and the National Communications Authority, the country's telecom regulator. Since January 2025 I've supported healthcare staff as an IT Support Technician at Acadia Healthcare in St. Paul, MN. Over those years my work grew from keeping systems running to deploying and testing new ones across 15+ sites.",
+      "I've worked in IT since 2016: leading service desks in Sierra Leone for an agricultural company, the national ports authority, a technology agency and the telecom regulator, and since January 2025 supporting healthcare staff at Acadia Healthcare in St. Paul, MN.",
       "My move into AI is not a departure from that career but an evolution of it. Building on my background in information technology, cloud computing, cybersecurity and digital transformation, I'm expanding into AI to develop intelligent, secure and impactful solutions to real-world problems. My aim is to bridge technology, human needs and organizational change through responsible AI: moving from managing technology to building intelligent systems that change how people live, work and solve problems.",
-      "To make that move properly, I'm completing a master's degree in Artificial Intelligence with Udacity and Woolf, and in 2026 I finished five Udacity Nanodegrees in machine learning, deep learning, generative AI, data analysis and statistics. The work is project-based: I've built and evaluated 19 projects spanning RAG, LLM fine-tuning, agentic AI, computer vision and responsible AI, several of which are featured below.",
-      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: years of supporting hundreds of users in healthcare, government and industry, resolving incidents within SLA, and cutting service disruptions by 25% through root cause analysis. I bring those production habits to AI: measuring results honestly, documenting clearly, testing before release and explaining trade-offs to non-technical people. I'm looking for a junior AI role where that combination helps AI systems work reliably for the people who use them.",
+      "To make the move properly, I'm completing a master's in AI and finished five Udacity Nanodegrees in 2026. What I add to an AI team is production habits: measuring results honestly, testing before release, documenting clearly and explaining trade-offs to people who aren't technical.",
     ],
     /** Three short differentiators. Each should be provable from your projects or experience. */
     principles: [
       { title: "Production-minded", body: "IT taught me that a system is only useful when it runs reliably for real users. I apply the same standard to AI: my projects are measured with tests and evaluations, from 45 passing tests on OmniTrainer to automated eval checks on my agents." },
-      { title: "Formally trained in AI", body: "A master's in Artificial Intelligence (Udacity × Woolf) gives me the foundations behind the tools, not just the tools." },
-      { title: "Learns by building", body: "My studies are project-based, so theory turns into working, evaluated code: 19 projects so far across my master's and five Udacity Nanodegrees." },
+      { title: "Honest about results", body: "I report baselines and weak spots, not just the best number. On the NASA project, faithfulness rose from 0.52 to 0.78, and I noted that BLEU and ROUGE fell." },
+      { title: "Explains it plainly", body: "Years of supporting non-technical users taught me to explain systems in plain language, which is how every case study here is written." },
     ],
     /** Milestones in your professional journey, oldest first. */
     journey: [
@@ -191,6 +198,8 @@ export const profile = {
       metric: { value: "0.78", label: "faithfulness (baseline 0.52)" },
       links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/nasa-mission-rag" },
       featured: true,
+      image: "/images/projects/nasa-mission-rag.jpg",
+      imageAlt: "The NASA mission chat app answering who flew on Apollo 13, citing its source, with live RAGAS scores in the sidebar",
     },
     {
       slug: "omnitrainer",
@@ -409,7 +418,7 @@ export const profile = {
         "Found a core segment that is 6.4% of the population but 22.9% of customers (3.6× overrepresented): older, more affluent, settled suburban homeowners.",
         "Identified segments where the company is heavily underrepresented (one at 9.2% of the population but 0.7% of customers), showing where marketing spend is least likely to pay off.",
       ],
-      metric: { value: "3.6×", label: "core segment overrepresentation" },
+      metric: { value: "3.6×", label: "how over-represented the core customer group is" },
       links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/identify-customer-segments" },
     },
     {
@@ -431,7 +440,7 @@ export const profile = {
         "Tuned AdaBoost reached 86.63% accuracy and an F₀.₅ score of 0.7425, against a naive baseline of 0.2917.",
         "The top 5 features carried about 54% of the model's importance; a 5-feature model kept an F₀.₅ of 0.6973, a useful option if compute is constrained.",
       ],
-      metric: { value: "0.74", label: "F₀.₅ score (baseline 0.29)" },
+      metric: { value: "0.29 → 0.74", label: "donor-targeting score (F0.5)" },
       links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/finding-donors-charityml" },
     },
     {
@@ -588,7 +597,7 @@ export const profile = {
   // ── Experience & education ───────────────────────────────────────────────
   experience: [
     {
-      role: "IT Support Technician (FSO)",
+      role: "IT Support Technician (Field Service Operations)",
       company: "Acadia Healthcare",
       location: "St. Paul, MN",
       start: "Jan 2025",
@@ -761,11 +770,25 @@ export const profile = {
 
   // ── SEO ───────────────────────────────────────────────────────────────────
   seo: {
+    title: "Pascal Egbenda — AI Practitioner: LLM Apps, RAG & Agents",
     description:
-      "Pascal Egbenda: IT professional moving into AI, pursuing a master's in Artificial Intelligence (Udacity × Woolf). AI projects, skills and experience.",
-    keywords: ["AI engineer", "machine learning", "IT professional", "master's in artificial intelligence", "agentic AI", "generative AI"],
+      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 19 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
   },
 };
+
+/** Projects shown on the home page, in order. */
+export const featuredSlugs = ["nasa-mission-rag", "agentsville-trip-planner", "transformer-semantic-retrieval"];
+
+/** Filter groups for the AI projects on /work (compact data projects are listed separately). */
+export const projectGroups: Record<string, string[]> = {
+  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "agentsville-trip-planner", "transformer-semantic-retrieval"],
+  "Deep learning & vision": ["handwritten-captcha-generator", "diabetes-risk-prediction", "landmark-classification", "cifar10-image-classifier"],
+  "Classic ML": ["identify-customer-segments", "finding-donors-charityml"],
+  "Responsible AI": ["ai-ethics-budget-prediction"],
+};
+
+/** The date the site's content last changed; used in the sitemap. Bump it when you edit content. */
+export const contentUpdated = "2026-12-09";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://pascal.egbenda.com").replace(/\/$/, "");
 

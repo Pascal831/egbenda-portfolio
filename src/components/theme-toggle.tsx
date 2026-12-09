@@ -26,7 +26,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-fg"
+      className="grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-fg"
     >
       {/* Render nothing theme-specific until mounted to avoid a hydration mismatch. */}
       {dark === null ? <span className="size-[18px]" /> : dark ? <Sun /> : <Moon />}
