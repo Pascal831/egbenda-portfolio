@@ -9,7 +9,13 @@ export function Experience() {
           <li key={i} className="group grid gap-4 border-t border-line py-10 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr] md:gap-10">
             <Reveal>
               <p className="font-mono text-sm text-subtle">
-                <time>{job.start}</time> – <time>{job.end}</time>
+                {job.start === job.end ? (
+                  <time>{job.start}</time>
+                ) : (
+                  <>
+                    <time>{job.start}</time> – <time>{job.end}</time>
+                  </>
+                )}
               </p>
               <p className="mt-1 text-sm text-subtle">{job.location}</p>
             </Reveal>
@@ -26,11 +32,13 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
-              <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies used">
-                {job.stack.map((s, j) => (
-                  <li key={j}><Tag>{s}</Tag></li>
-                ))}
-              </ul>
+              {job.stack.length > 0 && (
+                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                  {job.stack.map((s, j) => (
+                    <li key={j}><Tag>{s}</Tag></li>
+                  ))}
+                </ul>
+              )}
             </Reveal>
           </li>
         ))}

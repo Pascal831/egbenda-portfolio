@@ -89,9 +89,9 @@ export const profile = {
   // ── About ─────────────────────────────────────────────────────────────────
   about: {
     paragraphs: [
-      "My career started in IT, as [your IT role(s), e.g. systems administrator / support engineer / developer]. [One or two sentences on what made you turn to AI: a problem you saw at work, a project, a moment of curiosity. Be specific; this is what makes your story yours.]",
+      "My career started in IT, leading service desks and IT support teams in Sierra Leone and now supporting healthcare staff in Minnesota. [One or two sentences on what made you turn to AI: a problem you saw at work, a project, a moment of curiosity. Be specific; this is what makes your story yours.]",
       "To make the move properly, I'm completing a master's degree in Artificial Intelligence with Udacity and Woolf. The program is project-based, so alongside the theory I've built and evaluated working AI systems, several of which are featured below.",
-      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: [name 1–2 concrete things from your IT work, e.g. supporting production systems, handling incidents, working with stakeholders]. I'm looking for [the role and team you want next, e.g. an ML or AI engineering role where models have to work reliably in production].",
+      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: years of supporting users in healthcare, government and industry, leading service desks for hundreds of users, and resolving incidents within SLA. I'm looking for [the role and team you want next, e.g. an ML or AI engineering role where models have to work reliably in production].",
     ],
     /** Three short differentiators. Each should be provable from your projects or experience. */
     principles: [
@@ -101,8 +101,9 @@ export const profile = {
     ],
     /** Milestones in your professional journey, oldest first. */
     journey: [
-      { year: "[Year]", text: "Started my career in IT as [your first IT role]" },
-      { year: "[Year]", text: "[An IT milestone, e.g. promotion, major system you ran, certification]" },
+      { year: "2016", text: "Led IT support for 300+ users across multiple sites at Socfin Agricultural Company" },
+      { year: "2021", text: "Led IT service desk operations at Sierra Leone's National Communications Authority" },
+      { year: "2025", text: "Joined Acadia Healthcare in St. Paul, MN as an IT Support Technician" },
       { year: "[Year]", text: "Began a master's in Artificial Intelligence with Udacity and Woolf" },
       { year: "2026", text: "Completed Udacity Nanodegrees in Data Analysis, Statistics, Machine Learning with PyTorch, Deep Learning and Generative AI" },
       { year: "Now", text: "Taking the Udacity Agentic AI Nanodegree, building AI projects and moving into [your target AI role]" },
@@ -153,7 +154,7 @@ export const profile = {
     { group: "Deep learning", items: ["CNNs", "Transfer learning", "Transformers & semantic search", "GANs", "Diffusion models", "MLPs", "TorchScript export"] },
     { group: "Machine learning", items: ["Supervised learning", "Model tuning (GridSearchCV)", "PCA", "k-means clustering", "Feature engineering", "Information retrieval metrics"] },
     { group: "Languages & libraries", items: ["Python", "PyTorch", "scikit-learn", "sentence-transformers", "pandas", "NumPy", "statsmodels", "Matplotlib", "seaborn", "Pydantic AI", "FastAPI", "Gradio", "Streamlit", "pytest"] },
-    { group: "IT tools", items: ["[Your IT tools: e.g. Linux, Azure, networking, ticketing systems]"] },
+    { group: "IT tools", items: ["ServiceNow ITSM", "Azure AD (Entra ID)", "Microsoft 365", "Windows support & imaging", "Service desk operations"] },
   ],
 
   // ── Projects ──────────────────────────────────────────────────────────────
@@ -582,27 +583,70 @@ export const profile = {
   // ── Experience & education ───────────────────────────────────────────────
   experience: [
     {
-      role: "[Your current IT role]",
-      company: "[Company]",
-      location: "[City / Remote]",
-      start: "[Mon YYYY]",
+      role: "IT Support Technician (FSO)",
+      company: "Acadia Healthcare",
+      location: "St. Paul, MN",
+      start: "Jan 2025",
       end: "Present",
-      summary: "[One sentence on scope: the systems, users or team you support.]",
+      summary: "First-level support for healthcare staff, by ticket, phone, chat and email, across Windows desktops, laptops and peripherals.",
       highlights: [
-        "[An outcome with a number, e.g. reduced ticket resolution time by X%, kept N systems at 99.9% uptime]",
-        "[Anything AI-adjacent: automation, scripting, data work, or AI tools you introduced]",
+        "Resolve a wide range of hardware, software and operational issues while prioritizing a high-volume service queue.",
+        "Manage user access, MFA and identity in Azure AD (Entra ID), and explain technical steps in plain language to non-technical staff.",
+        "Document and track incidents in ServiceNow to resolve them within SLA, and keep the team knowledge base current with resolutions and job aids.",
+        "Help test and deploy new applications.",
       ],
-      stack: ["[Tech]", "[Tech]"],
+      stack: ["ServiceNow", "Azure AD (Entra ID)", "Microsoft 365", "Windows"],
     },
     {
-      role: "[Previous IT role]",
-      company: "[Company]",
-      location: "[City / Remote]",
-      start: "[Mon YYYY]",
-      end: "[Mon YYYY]",
-      summary: "[One sentence on scope.]",
-      highlights: ["[Achievement with a number]", "[Achievement]"],
-      stack: ["[Tech]", "[Tech]"],
+      role: "IT Service Operations Lead",
+      company: "National Communications Authority",
+      location: "Sierra Leone",
+      start: "2021",
+      end: "2024",
+      summary: "Led IT service desk operations for Sierra Leone's telecoms regulator (the national equivalent of the FCC).",
+      highlights: [
+        "Reduced service disruptions by 25% through root cause analysis.",
+        "Tracked and documented service issues to resolve them in line with agency KPIs, escalating unresolved issues to higher-level teams.",
+        "Communicated technical findings in plain language to non-technical government stakeholders.",
+      ],
+      stack: [],
+    },
+    {
+      role: "IT Deployment & Support Lead",
+      company: "Directorate of Science, Technology & Innovation",
+      location: "Sierra Leone",
+      start: "2018",
+      end: "2020",
+      summary: "National technology agency under the Ministry of Communication, Technology & Innovation.",
+      highlights: [
+        "Supported application deployment and acceptance testing across 15+ remote office locations.",
+        "Ran integration testing for new systems and documented results for IT leadership.",
+        "Created job aids and knowledge base articles to support end users during system rollouts.",
+      ],
+      stack: [],
+    },
+    {
+      role: "Help Desk Team Lead",
+      company: "Sierra Leone Ports Authority",
+      location: "Sierra Leone",
+      start: "2018",
+      end: "2018",
+      summary: "Tier 2/3 support for more than 500 users.",
+      highlights: [
+        "Supported the Office 365 migration and user onboarding.",
+        "Trained end users on new applications and maintained SOP documentation for the service desk.",
+      ],
+      stack: ["Office 365"],
+    },
+    {
+      role: "IT Service Team Lead",
+      company: "Socfin Agricultural Company",
+      location: "Sierra Leone",
+      start: "2016",
+      end: "2018",
+      summary: "Directed IT support operations for 300+ users across multiple sites.",
+      highlights: ["Reduced mean time to repair (MTTR) through SOP documentation and structured troubleshooting workflows."],
+      stack: [],
     },
   ] satisfies Experience[] as Experience[],
 
@@ -615,8 +659,10 @@ export const profile = {
       details: "[Optional: exact degree title as it will appear on your diploma, focus area, capstone]",
     },
     {
-      degree: "Master's degree in Information Technology",
+      degree: "M.Sc. in Information Technology (First Class)",
       school: "University of Madras, Chennai, India",
+      end: "2012",
+      details: "Studied through the Pan-African e-Network Project.",
     },
     {
       degree: "B.Eng. (Hons) in Electrical and Electronic Engineering",
@@ -670,6 +716,9 @@ export const profile = {
     },
     { name: "CompTIA A+", issuer: "CompTIA", date: "Feb 2026" },
     { name: "CompTIA Security+", issuer: "CompTIA", date: "Jan 2026" },
+    { name: "Microsoft Cybersecurity Analyst", issuer: "Microsoft" },
+    { name: "ServiceNow Fundamentals", issuer: "ServiceNow" },
+    { name: "Certified Wireless Technology Specialist (CWTS)", issuer: "CWNP" },
     {
       name: "AWS Cloud Architect Nanodegree",
       issuer: "Udacity",
