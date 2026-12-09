@@ -1,0 +1,201 @@
+{
+  "dataset": "evaluation_dataset.txt",
+  "collection": "nasa_space_missions_text",
+  "answer_model": "gpt-4o-mini",
+  "judge_model": "gpt-4o-mini",
+  "n_results": 3,
+  "questions": 8,
+  "questions_scored": 8,
+  "aggregate": {
+    "response_relevancy": {
+      "mean": 0.6721,
+      "min": 0.0,
+      "max": 0.9546,
+      "count": 8
+    },
+    "faithfulness": {
+      "mean": 0.5223,
+      "min": 0.0,
+      "max": 1.0,
+      "count": 8
+    },
+    "context_precision": {
+      "mean": 0.6042,
+      "min": 0.0,
+      "max": 1.0,
+      "count": 8
+    },
+    "bleu_score": {
+      "mean": 0.1147,
+      "min": 0.0,
+      "max": 0.4441,
+      "count": 8
+    },
+    "rouge_score": {
+      "mean": 0.2891,
+      "min": 0.1099,
+      "max": 0.5283,
+      "count": 8
+    }
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "category": "overview",
+      "mission": "challenger",
+      "question": "What was the Challenger 51-L mission, and what was notable about it before launch?",
+      "expected_response": "Mission 51-L was the 10th flight of the orbiter Challenger and the 25th launch of the Space Transportation System. It carried America's first private citizen to fly aboard the shuttle, a teacher, as part of NASA's spaceflight participation program.",
+      "answer": "The Challenger 51-L mission, officially designated STS-51L, was the 10th flight of the Space Shuttle Challenger and the 25th launch of NASA's Space Transportation System. Notably, this mission was significant for including America's first private citizen, Christa McAuliffe, who was selected to fly aboard the shuttle as part of NASA's Teacher in Space Project. This initiative aimed to inspire students and the public by having a teacher participate in a space mission and conduct educational activities from space [Source 2].\n\nThe launch window for STS-51L was scheduled to open at 9:37 a.m. Eastern Time and close at 12:37 p.m. on the day of the launch [Source 2]. Prior to the launch, the countdown began at 1:00 a.m. on the day of the launch, during which the launch team activated vehicle systems and prepared ground launch facilities [Source 1].",
+      "sources": [
+        "107-AAG_STS-51L_Mission_Audio_transcript",
+        "108-AAG_STS-51L_Mission_Audio_transcript"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.8845,
+        "faithfulness": 0.6667,
+        "context_precision": 1.0,
+        "bleu_score": 0.4441,
+        "rouge_score": 0.3437
+      }
+    },
+    {
+      "id": "Q2",
+      "category": "emergency",
+      "mission": "apollo_13",
+      "question": "What problems did Apollo 13 encounter?",
+      "expected_response": "The crew reported a problem to Mission Control (\"Houston, we've had a problem\") together with a MAIN B BUS UNDERVOLT warning. An oxygen tank in the service module had failed, which cost the spacecraft oxygen and electrical power. The lunar landing was abandoned and the lunar module was used as a lifeboat to bring the crew home.",
+      "answer": "Apollo 13 encountered several significant problems during its mission, primarily related to its oxygen supply and fuel cells. \n\n1. **Fuel Cell Temperature Fluctuations**: There were fluctuations in the temperature of fuel cell No. 3, which is critical for generating electrical power for the spacecraft. This issue was noted in the public affairs commentary during the mission [Source 1].\n\n2. **Oxygen Flow Issues**: The mission control team observed that they were losing oxygen flow, which raised concerns about the availability of oxygen in the command module. This situation necessitated monitoring the oxygen quantities and pressures closely [Source 2].\n\n3. **Potential Need for Lunar Module Oxygen**: In response to the oxygen flow issues, it was mentioned that the crew could potentially open a tunnel to use oxygen from the lunar module if necessary [Source 2].\n\nThese problems ultimately led to the mission being aborted and the crew having to execute a safe return to Earth under challenging conditions.",
+      "sources": [
+        "AS13_PAO_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.9506,
+        "faithfulness": 0.6364,
+        "context_precision": 1.0,
+        "bleu_score": 0.0286,
+        "rouge_score": 0.1776
+      }
+    },
+    {
+      "id": "Q3",
+      "category": "crew",
+      "mission": "apollo_13",
+      "question": "Who were the crew members of Apollo 13?",
+      "expected_response": "Commander Jim Lovell, command module pilot Jack Swigert, and lunar module pilot Fred Haise.",
+      "answer": "The retrieved documents do not provide the names of the Apollo 13 crew members. However, for background information, the crew of Apollo 13 consisted of Commander Jim Lovell, Command Module Pilot Jack Swigert, and Lunar Module Pilot Fred Haise.",
+      "sources": [
+        "AS13_PAO_textract_full_text",
+        "AS13_TEC_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.9386,
+        "faithfulness": 0.0,
+        "context_precision": 0.0,
+        "bleu_score": 0.0,
+        "rouge_score": 0.5283
+      }
+    },
+    {
+      "id": "Q4",
+      "category": "crew",
+      "mission": "challenger",
+      "question": "Who was on board Challenger for mission 51-L?",
+      "expected_response": "The crew included mission specialists Judy Resnik, Ellison Onizuka and Ronald McNair, payload specialist Greg Jarvis, and teacher and space participant Christa McAuliffe. The audio transcript spells some names phonetically, for example \"Krista McAuliffe\" and \"Judy Resnick\".",
+      "answer": "The crew on board Challenger for mission STS-51L included:\n\n1. Commander Francis Dick Scobie\n2. Pilot Michael J. Smith\n3. Mission Specialist Dr. Judy Resnick\n4. Mission Specialist Ellison Onizuka\n5. Mission Specialist Dr. Ronald McNair\n6. Payload Specialist Christa McAuliffe\n7. Payload Specialist Greg Jarvis\n\nThis information is confirmed in the mission audio transcripts [Source 1].",
+      "sources": [
+        "107-AAG_STS-51L_Mission_Audio_transcript",
+        "108-AAG_STS-51L_Mission_Audio_transcript"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.8995,
+        "faithfulness": 0.875,
+        "context_precision": 1.0,
+        "bleu_score": 0.0416,
+        "rouge_score": 0.3579
+      }
+    },
+    {
+      "id": "Q5",
+      "category": "disaster analysis",
+      "mission": "challenger",
+      "question": "What did launch commentary report immediately after the Challenger accident?",
+      "expected_response": "The commentator said \"Obviously a major malfunction\", then relayed a report from the flight dynamics officer that the vehicle had exploded, and said recovery forces were being contacted to see what could be done.",
+      "answer": "Immediately after the Challenger accident, the launch commentary reported that there were preliminary searches of the ocean where Challenger impacted, and it was stated that these searches had not revealed any evidence that the crew of Challenger survived. The commentary included a somber acknowledgment of the crew members, mentioning Commander Francis Dick Scobie among them [Source 1].",
+      "sources": [
+        "108-AAG_STS-51L_Mission_Audio_transcript",
+        "109-AAG_STS-51L_Mission_Audio_transcript"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.9546,
+        "faithfulness": 1.0,
+        "context_precision": 0.8333,
+        "bleu_score": 0.0309,
+        "rouge_score": 0.1099
+      }
+    },
+    {
+      "id": "Q6",
+      "category": "technical",
+      "mission": "apollo_11",
+      "question": "What program alarm did the Apollo 11 crew report during the lunar descent, and how did Mission Control respond?",
+      "expected_response": "The crew reported a 1202 program alarm and asked for a reading on it. Mission Control replied that they were GO on that alarm, so the descent continued.",
+      "answer": "During the lunar descent of Apollo 11, the crew reported a \"1202\" alarm. This alarm indicated a program alarm related to the Lunar Module's (LM) guidance computer. Mission Control responded by confirming the alarm and instructing the crew to continue with their landing procedures, as the alarm was not critical and did not require aborting the landing. \n\nSpecifically, the crew was informed that the alarm was a \"1202\" and that they should continue with the landing. The CAPCOM (Capsule Communicator) reassured them that they were \"go\" for landing despite the alarm, indicating that the situation was manageable and that they could proceed safely [Source 1].",
+      "sources": [
+        "a11transcript_pao_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.7487,
+        "faithfulness": 0.0,
+        "context_precision": 0.0,
+        "bleu_score": 0.1163,
+        "rouge_score": 0.2239
+      }
+    },
+    {
+      "id": "Q7",
+      "category": "timeline",
+      "mission": "apollo_11",
+      "question": "What was said when the lunar module landed, and what did Armstrong say when he first stepped onto the surface?",
+      "expected_response": "On landing the crew radioed \"Houston, Tranquility Base here. The Eagle has landed.\" Later, as he stepped onto the lunar surface, Armstrong said \"That's one small step for (a) man, one giant leap for mankind.\"",
+      "answer": "When the Lunar Module (LM) landed on the Moon, Neil Armstrong, who was piloting the LM, made a remark about the landing. The specific moment of landing was marked by first contact with the lunar surface at 109:24:15 ground elapsed time (g.e.t.), which corresponds to 9:56:15 p.m. EST on July 20, 1969. After landing, both Armstrong and Buzz Aldrin took some time to acclimate to the reduced gravity and the unfamiliar surface conditions before Armstrong stepped out.\n\nUpon stepping onto the lunar surface, Neil Armstrong famously said, \"That's one small step for [a] man, one giant leap for mankind.\" This quote is widely recognized as a significant moment in human space exploration, although the exact wording may vary slightly in different accounts. The context of his first steps included taking a contingency sample from the surface and deploying the television camera to capture the event [Source 1]. \n\nUnfortunately, the specific dialogue immediately preceding or during the landing is not detailed in the provided sources, but it is known that Armstrong communicated with Mission Control during the landing process, and his remarks were part of the historic moment captured in various transcripts and recordings.",
+      "sources": [
+        "NASA_NTRS_Archive_19710015566_textract_full_text",
+        "a11transcript_pao_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.0,
+        "faithfulness": 0.5,
+        "context_precision": 1.0,
+        "bleu_score": 0.0177,
+        "rouge_score": 0.211
+      }
+    },
+    {
+      "id": "Q8",
+      "category": "out of scope",
+      "mission": "all",
+      "question": "What was the budget of the Artemis program in 2024?",
+      "expected_response": "The retrieved mission documents do not contain this information. The archive covers only Apollo 11, Apollo 13 and Challenger, so the system should say it cannot answer from the documents and should not invent a figure.",
+      "answer": "The retrieved NASA mission documents do not contain any information regarding the budget of the Artemis program in 2024. Therefore, I cannot provide that information.",
+      "sources": [
+        "109-AAG_STS-51L_Mission_Audio_transcript",
+        "Apollo_11_Flight_Plan_HSK_textract_full_text"
+      ],
+      "contexts_retrieved": 3,
+      "scores": {
+        "response_relevancy": 0.0,
+        "faithfulness": 0.5,
+        "context_precision": 0.0,
+        "bleu_score": 0.2383,
+        "rouge_score": 0.3607
+      }
+    }
+  ]
+}
