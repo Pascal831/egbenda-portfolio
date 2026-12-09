@@ -1,0 +1,701 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  PROFILE CONTENT: the only file you need to edit to personalize the site.
+ *
+ *  Every value wrapped in [square brackets] is a PLACEHOLDER. Replace it with
+ *  your real information, or delete the entry. Run `npm run check:content`
+ *  to list any placeholders that remain before you deploy.
+ *
+ *  Rule of thumb: only publish claims you can back up in an interview.
+ *  Prefer concrete, verifiable outcomes ("cut inference cost 38%") over
+ *  adjectives ("passionate", "cutting-edge").
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+export type Link = { label: string; href: string };
+
+export type Project = {
+  slug: string;
+  title: string;
+  /** One line that tells a recruiter why this matters. */
+  tagline: string;
+  category: string;
+  problem: string;
+  methodology: string[];
+  technologies: string[];
+  outcomes: string[];
+  /** Optional headline metric shown on the card, e.g. { value: "38%", label: "lower latency" } */
+  metric?: { value: string; label: string };
+  links: { repo?: string; demo?: string; paper?: string };
+  /** Optional screenshot in /public/images, e.g. "/images/project-1.png" (1600×1000 recommended). */
+  image?: string;
+  featured?: boolean;
+  /** When it was completed, e.g. "Nov 2026". */
+  date?: string;
+  /** Short context line, e.g. "Master's project · Udacity × Woolf". */
+  context?: string;
+  /** Show in the compact "Data analysis & statistics" list instead of the main AI grid. */
+  compact?: boolean;
+};
+
+export type Experience = {
+  role: string;
+  company: string;
+  location: string;
+  start: string;
+  end: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+};
+
+export type Education = {
+  degree: string;
+  school: string;
+  start: string;
+  end: string;
+  details?: string;
+};
+
+export type Credential = {
+  name: string;
+  issuer: string;
+  date: string;
+  href?: string;
+};
+
+export type Achievement = { title: string; context: string; date: string; href?: string };
+
+export const profile = {
+  // ── Identity ──────────────────────────────────────────────────────────────
+  name: "Pascal Egbenda",
+  /** Short form used in the navbar logo and monogram. */
+  initials: "PE",
+  title: "IT Professional · AI Practitioner",
+  location: "[City, Country] · [Open to remote / hybrid]",
+  /** Set to an image in /public/images (square, ≥ 800px) or leave null to show a monogram. */
+  photo: "/images/pascal-egbenda.jpg" as string | null,
+  availability: "[Open to AI / ML roles, e.g. Junior AI Engineer, ML Engineer]",
+
+  // ── Hero ──────────────────────────────────────────────────────────────────
+  hero: {
+    eyebrow: "IT → AI · Master's in Artificial Intelligence (in progress)",
+    /** Keep it to one sentence about the outcome you create, not the tools you use. */
+    headline: "I bring an IT professional's discipline to building practical AI.",
+    intro:
+      "I work in IT and I'm pursuing a master's degree in Artificial Intelligence with Udacity and Woolf. Through my studies I've built a series of hands-on AI projects in machine learning, deep learning, generative AI and RAG, agentic AI and responsible AI, and I'm moving into a role where I can [what you want to build, e.g. take AI from prototype to reliable production systems].",
+  },
+
+  // ── About ─────────────────────────────────────────────────────────────────
+  about: {
+    paragraphs: [
+      "My career started in IT, as [your IT role(s), e.g. systems administrator / support engineer / developer]. [One or two sentences on what made you turn to AI: a problem you saw at work, a project, a moment of curiosity. Be specific; this is what makes your story yours.]",
+      "To make the move properly, I'm completing a master's degree in Artificial Intelligence with Udacity and Woolf. The program is project-based, so alongside the theory I've built and evaluated working AI systems, several of which are featured below.",
+      "What I bring that a typical AI graduate doesn't is real time spent running technology for real users: [name 1–2 concrete things from your IT work, e.g. supporting production systems, handling incidents, working with stakeholders]. I'm looking for [the role and team you want next, e.g. an ML or AI engineering role where models have to work reliably in production].",
+    ],
+    /** Three short differentiators. Each should be provable from your projects or experience. */
+    principles: [
+      { title: "Production-minded", body: "IT taught me that a system is only useful when it runs reliably for real users. I apply that to AI: [one concrete example, e.g. how you test, deploy or monitor your projects]." },
+      { title: "Formally trained in AI", body: "A master's in Artificial Intelligence (Udacity × Woolf) gives me the foundations behind the tools, not just the tools. [Optional: name a focus area or standout course.]" },
+      { title: "Learns by building", body: "My studies are project-based, so theory turns into working, evaluated code: 19 projects so far across my master's and five Udacity Nanodegrees." },
+    ],
+    /** Milestones in your professional journey, oldest first. */
+    journey: [
+      { year: "[Year]", text: "Started my career in IT as [your first IT role]" },
+      { year: "[Year]", text: "[An IT milestone, e.g. promotion, major system you ran, certification]" },
+      { year: "[Year]", text: "Began a master's in Artificial Intelligence with Udacity and Woolf" },
+      { year: "2026", text: "Completed Udacity Nanodegrees in Data Analysis, Statistics, Machine Learning with PyTorch, Deep Learning and Generative AI" },
+      { year: "Now", text: "Taking the Udacity Agentic AI Nanodegree, building AI projects and moving into [your target AI role]" },
+    ],
+  },
+
+  // ── Expertise ─────────────────────────────────────────────────────────────
+  /** Your AI specializations, based on your Udacity skills record. Keep 3–6, ordered by strength. */
+  specializations: [
+    {
+      title: "Machine Learning & Deep Learning",
+      description:
+        "Building models end to end in PyTorch and scikit-learn: CNNs and transfer learning, transformer-based semantic search, and generative models (GANs and diffusion), each with honest evaluation.",
+      keywords: ["PyTorch", "Transformers", "GANs & diffusion"],
+    },
+    {
+      title: "Agentic AI & Agent Ops",
+      description:
+        "Designing multi-agent systems and keeping them honest: automated agent evaluation, and observability through tracing of LLM calls.",
+      keywords: ["Multi-agent systems", "Agent evaluation", "Tracing"],
+    },
+    {
+      title: "Multimodal & LLM Applications",
+      description:
+        "Building LLM applications that hold up in practice: RAG grounded in real documents, multimodal moderation, structured outputs, and fine-tuning with LoRA and reinforcement learning.",
+      keywords: ["RAG", "Multimodal AI", "LoRA & GRPO"],
+    },
+    {
+      title: "Responsible AI & Governance",
+      description:
+        "Assessing models for bias and fairness, running AI risk assessments, and documenting models with model cards.",
+      keywords: ["Bias mitigation", "Fairness", "Model cards"],
+    },
+  ],
+
+  /**
+   * Grouped technical skills. Every item below comes from your Udacity skills record
+   * (all rated "Strong"). Add programming languages and IT tools you use under the placeholder group.
+   */
+  skillsNote: "The agentic, LLM, multimodal and responsible AI skills, and the first three data skills, were rated Strong in my Udacity master's project assessments. Everything else is used in the projects below.",
+  skills: [
+    { group: "Agentic AI", items: ["AI agents", "Multi-agent systems", "Evaluating AI agents", "Automated agent evaluation"] },
+    { group: "LLM & LLM Ops", items: ["LLM chatbot development", "LLM structured outputs", "RAG", "Vector databases (ChromaDB)", "RAGAS evaluation", "PEFT / LoRA", "GRPO fine-tuning", "Prompt engineering", "Agent observability & tracing", "Arize Phoenix"] },
+    { group: "Multimodal AI", items: ["Multimodal AI implementation", "Multimodal data processing", "User input handling"] },
+    { group: "Responsible AI", items: ["Bias detection", "Model bias mitigation", "Model fairness assessment", "AI risk assessment", "Ethical risk management", "AI model cards"] },
+    { group: "Data & Visualization", items: ["Data analysis", "Data visualization integrity", "Chart selection", "Data wrangling", "Data storytelling", "SQLite"] },
+    { group: "Statistics", items: ["Hypothesis testing", "A/B testing", "Linear & logistic regression", "Confidence intervals", "Probability & Bayes' theorem", "Descriptive statistics"] },
+    { group: "Deep learning", items: ["CNNs", "Transfer learning", "Transformers & semantic search", "GANs", "Diffusion models", "MLPs", "TorchScript export"] },
+    { group: "Machine learning", items: ["Supervised learning", "Model tuning (GridSearchCV)", "PCA", "k-means clustering", "Feature engineering", "Information retrieval metrics"] },
+    { group: "Languages & libraries", items: ["Python", "PyTorch", "scikit-learn", "sentence-transformers", "pandas", "NumPy", "statsmodels", "Matplotlib", "seaborn", "Pydantic AI", "FastAPI", "Gradio", "Streamlit", "pytest"] },
+    { group: "IT tools", items: ["[Your IT tools: e.g. Linux, Azure, networking, ticketing systems]"] },
+  ],
+
+  // ── Projects ──────────────────────────────────────────────────────────────
+  // AgentsVille and AI Ethics come from your master's skills record (approach steps from the skills
+  // Udacity credited). Every other project is written from your submitted notebooks, code and reports.
+  // Projects with `compact: true` appear in the smaller "Data analysis & statistics" list.
+  projects: [
+    {
+      slug: "nasa-mission-rag",
+      title: "NASA Mission Intelligence Chat",
+      tagline: "A RAG chat system grounded in Apollo 11, Apollo 13 and Challenger mission records",
+      category: "RAG & LLM Apps",
+      context: "Nanodegree project · Generative AI",
+      date: "Oct 2026",
+      problem:
+        "NASA's mission archives (flight plans, transcripts, technical reports) are huge and hard to search. The goal: let people ask questions in plain language and get answers that cite the source documents, without the model making things up.",
+      methodology: [
+        "Built an embedding pipeline: 12 source files split into 17,928 overlapping chunks (500 characters, 100 overlap), embedded with text-embedding-3-small in batches with retry handling, and stored in ChromaDB with mission and source metadata.",
+        "Wrote a retrieval client with optional mission filtering and de-duplication, formatting passages as numbered sources so gpt-4o-mini can cite them as [Source N].",
+        "Added a RAGAS evaluator (response relevancy, faithfulness, context precision, plus BLEU and ROUGE) on an 8-question test set that includes out-of-scope questions, and a Streamlit chat app that shows scores per answer.",
+        "Fixed weak retrieval with query expansion (searching with the question plus a hypothetical answer passage) and a stricter grounding prompt that makes the model label background knowledge.",
+      ],
+      technologies: ["Python", "OpenAI API", "ChromaDB", "RAGAS", "Streamlit", "Embeddings"],
+      outcomes: [
+        "Faithfulness rose from 0.52 to 0.78, context precision from 0.60 to 0.80 and response relevancy from 0.67 to 0.76.",
+        "Reported honestly that BLEU and ROUGE fell slightly: better-grounded answers didn't match the reference wording more closely.",
+        "Debugged a RAGAS 0.4.3 import incompatibility and API rate limiting during indexing.",
+      ],
+      metric: { value: "0.78", label: "faithfulness (baseline 0.52)" },
+      links: {},
+      featured: true,
+    },
+    {
+      slug: "omnitrainer",
+      title: "OmniTrainer",
+      tagline: "A multimodal customer service trainer with AI moderation on every message",
+      category: "Multimodal AI",
+      context: "Nanodegree project · Generative AI",
+      date: "Oct 2026",
+      problem:
+        "Customer service trainees need realistic practice, and every message, image, video or audio clip they send must be checked for PII and unprofessional content before it reaches the AI.",
+      methodology: [
+        "Built an AI customer (Gemini via Pydantic AI) that plays a frustrated buyer and calms down only if the trainee stays polite and professional.",
+        "Built four moderation agents (text, image, video, audio) that return validated Pydantic results flagging PII, unfriendly or unprofessional tone, disturbing or low-quality media, plus a rationale and an audio transcription.",
+        "Served the moderators through a FastAPI backend with a Gradio chat front end that blocks flagged content before it is sent.",
+        "Added observability by tracing LLM calls and media with OpenTelemetry and Arize Phoenix, and wrote automated evaluations per modality.",
+      ],
+      technologies: ["Python", "Pydantic AI", "Gemini", "FastAPI", "Gradio", "Arize Phoenix", "OpenTelemetry", "pytest"],
+      outcomes: [
+        "All 45 unit tests passed, covering every agent, the result schemas and the Gradio app (including blocking flagged content).",
+        "The text moderation evaluation passed 100% of its assertions, correctly flagging PII in one case and an unfriendly, unprofessional reply in another.",
+      ],
+      links: {},
+    },
+    {
+      slug: "teaching-llm-to-count",
+      title: "Teaching an LLM to Count",
+      tagline: "Reinforcement learning (GRPO) with LoRA to teach a 3B model step-by-step reasoning",
+      category: "LLM Fine-Tuning",
+      context: "Nanodegree project · Generative AI",
+      date: "Sep 2026",
+      problem:
+        "LLMs are surprisingly bad at questions like \"How many r's are in strawberry?\" because they don't see individual letters. The task: teach Qwen 2.5 3B Instruct to spell the word out and count step by step.",
+      methodology: [
+        "Tried prompt engineering first, then built a letter-counting dataset.",
+        "Designed five reward functions (numbering, spelling, counting, output format and correct answer) to shape the model's reasoning.",
+        "Fine-tuned with GRPO and LoRA adapters (rank 64) using Unsloth and TRL on a single T4 GPU, starting with short runs before a 100-step run.",
+        "Diagnosed a noisy first run and doubled gradient accumulation to stabilize training, then checked the model hadn't forgotten basic facts.",
+      ],
+      technologies: ["Python", "Unsloth", "TRL (GRPO)", "LoRA / PEFT", "Qwen 2.5 3B", "PyTorch"],
+      outcomes: [
+        "During training, the correct-answer rate rose from about 64% in the first 20 steps to about 90% in the last 20.",
+        "Doubling gradient accumulation halved step-to-step reward variance (standard deviation 0.48 to 0.24) without using more GPU memory.",
+      ],
+      metric: { value: "~90%", label: "correct answers in training (from ~64%)" },
+      links: {},
+    },
+    {
+      slug: "agentsville-trip-planner",
+      title: "AgentsVille Trip Planner",
+      tagline: "An agent that plans a trip, checks its own work, and revises it from feedback",
+      category: "Agentic AI",
+      date: "Nov 2026",
+      context: "Nanodegree project · Agentic AI (in progress)",
+      problem:
+        "Two travelers with different interests, a $130 budget and three days in AgentsVille. A single LLM prompt can write a plausible itinerary, but it will happily invent events, miscount costs or book an outdoor show in the rain. The goal was an assistant whose plan is grounded in real event and weather data, and that can prove it meets every constraint.",
+      methodology: [
+        "Captured the trip request as a validated Pydantic model (travelers, interests, dates, budget), and pulled weather and event listings for each day from the course's simulated APIs.",
+        "Built a planning agent with role-based prompting and chain-of-thought that returns a structured TravelPlan (days, activities, weather, total cost) instead of free text.",
+        "Wrote seven evaluation functions: dates match the request, the total cost is correct and within budget, every event exists in the real listings, each traveler's interests are covered, activities suit the weather, and traveler feedback is applied.",
+        "Built a ReAct revision agent (think, act, observe) with tools for arithmetic, looking up events by date, running the evals and returning a final answer, so it revises the plan until the checks pass and the traveler's request for at least two activities a day is met.",
+      ],
+      technologies: ["Python", "OpenAI API", "Pydantic", "ReAct", "Chain-of-thought", "Tool calling", "Agent evaluation"],
+      outcomes: [
+        "The revised itinerary passed all seven evaluation checks, including the budget, weather and traveler-feedback checks.",
+        "The agent grounds every activity in the event listings and uses a calculator tool for costs, instead of trusting the model's arithmetic.",
+        "Ends with a short narrated summary of the trip, generated with text-to-speech.",
+      ],
+      metric: { value: "7/7", label: "evaluation checks passed" },
+      links: {},
+      featured: true,
+    },
+    {
+      slug: "ai-ethics-budget-prediction",
+      title: "AI Ethics for Personalized Budget Prediction",
+      tagline: "A fairness and risk review of a personal budgeting model",
+      category: "Responsible AI",
+      date: "Oct 2026",
+      context: "Master's project · Udacity × Woolf",
+      problem: "[What the budget prediction model does, and why bias in it would harm users, e.g. unfair recommendations for some groups.]",
+      methodology: [
+        "Analyzed the data and model to detect bias, and assessed model fairness [across which groups or attributes].",
+        "Applied bias mitigation [name the technique] and ran an AI risk assessment with an ethical risk management plan.",
+        "Documented the model in a model card and presented findings with carefully chosen, honest charts.",
+      ],
+      technologies: ["Bias detection", "Fairness assessment", "Model cards", "Data visualization", "[e.g. Python, pandas]"],
+      outcomes: ["[What the fairness assessment found, and what changed after mitigation]", "[Key risk you identified and how you'd manage it]"],
+      links: { repo: "https://github.com/[username]/[repo]" },
+    },
+    {
+      slug: "transformer-semantic-retrieval",
+      title: "Transformer-Based Q&A Retrieval",
+      tagline: "Comparing keyword, Word2Vec and transformer search as the retrieval layer of a RAG system",
+      category: "NLP & Retrieval",
+      context: "Nanodegree project · Deep Learning",
+      problem:
+        "Question-answering and RAG systems are only as good as the documents they retrieve. The task: build and compare three retrieval approaches on 2,000 Natural Questions queries over a 2,440-document corpus (BEIR), and show where each one breaks.",
+      methodology: [
+        "Built three retrievers as tested Python modules: BM25 keyword search, Word2Vec static embeddings, and transformer embeddings (all-MiniLM-L6-v2) ranked by cosine similarity.",
+        "Wrote an evaluator for standard IR metrics (Recall@k, Precision@5, MRR) and unit tests for every retriever and the evaluator.",
+        "Tuned Word2Vec with a randomized search over vector size, window, minimum count, skip-gram versus CBOW, and epochs.",
+        "Built a Streamlit demo that compares the retrievers side by side and generates answers with an OpenAI model (RAG).",
+      ],
+      technologies: ["Python", "sentence-transformers", "rank-bm25", "gensim", "Streamlit", "OpenAI API", "pytest"],
+      outcomes: [
+        "Transformer retrieval reached an MRR of 0.904 and Recall@5 of 0.930, against BM25's 0.674 and 0.727.",
+        "Tuning lifted Word2Vec's MRR from 0.02 to 0.62, showing how sensitive static embeddings are to configuration on a small corpus.",
+      ],
+      metric: { value: "0.90", label: "MRR (keyword search: 0.67)" },
+      links: {},
+    },
+    {
+      slug: "handwritten-captcha-generator",
+      title: "Synthetic Handwriting for CAPTCHAs",
+      tagline: "A conditional GAN and a diffusion model, compared head to head",
+      category: "Generative AI",
+      context: "Nanodegree project · Deep Learning",
+      problem:
+        "A CAPTCHA system needs an endless supply of handwritten digits that are clearly the digit requested. The task: build and compare two conditional generative models trained on MNIST and recommend one.",
+      methodology: [
+        "Diagnosed the starter cGAN's total per-class mode collapse (every sample of a digit identical; FID 231.56), and showed numerically why a minibatch standard-deviation layer did not fix it.",
+        "Rebuilt the cGAN with a DCGAN-style convolutional generator and discriminator, added a mode-seeking loss (Mao et al., 2019) and one-sided label smoothing.",
+        "Trained a conditional diffusion model with a U-Net (residual blocks, timestep embeddings) and a linear noise schedule.",
+        "Evaluated on 1,000 samples per model: FID, intra-class diversity, a label-agreement test using a classifier trained on real digits, and a train-on-synthetic, test-on-real classifier.",
+      ],
+      technologies: ["Python", "PyTorch", "GANs", "Diffusion models", "torch-fidelity (FID)", "MNIST"],
+      outcomes: [
+        "The rebuilt cGAN cut FID from 231.56 to 32.82 and raised intra-class diversity from 2.25 to 17.79 (real MNIST: 16.97).",
+        "Recommended the cGAN: 98.4% of its digits match the requested label (diffusion: 75.4%), a classifier trained on its output scored 93.9% on real digits (diffusion: 89.3%), and it needs 1 network evaluation per image instead of 200.",
+      ],
+      metric: { value: "98.4%", label: "of digits match the requested label" },
+      links: {},
+    },
+    {
+      slug: "diabetes-risk-prediction",
+      title: "Diabetes Risk Prediction",
+      tagline: "A PyTorch neural network to help prioritize patients for diabetes testing",
+      category: "Deep Learning",
+      context: "Nanodegree project · Deep Learning",
+      problem:
+        "Healthcare providers need to decide who gets a diagnostic test. Using a balanced subset of the CDC Diabetes Health Indicators data (50,000 patients, 21 features), the task was to predict diabetes risk, where missing a diabetic patient costs far more than an extra test.",
+      methodology: [
+        "Explored the data, then split it 60/20/20 into training, validation and test sets and standardized the features.",
+        "Built a multilayer perceptron in PyTorch (21 → 64 → 32 → 1, 3,521 parameters) with a custom training loop and loss curves to diagnose overfitting.",
+        "Chose recall as the key metric, and used the ROC curve to find thresholds for 80%, 85% and 90% recall.",
+        "Ran tracked experiments on dropout, learning rate and architecture, with a same-length control run so each comparison was fair.",
+      ],
+      technologies: ["Python", "PyTorch", "scikit-learn", "pandas", "Matplotlib"],
+      outcomes: [
+        "Dropout (0.5) raised recall from 74.0% to 80.4% and ROC-AUC from 0.796 to 0.825, cutting missed diabetic patients on the test set from 1,299 to 979.",
+        "Framed the model as a pre-screening tool, and flagged that income and education correlate with the outcome as a fairness risk if it allocates scarce testing.",
+      ],
+      metric: { value: "80.4%", label: "recall (baseline: 74.0%)" },
+      links: {},
+    },
+    {
+      slug: "landmark-classification",
+      title: "Landmark Classification & Tagging",
+      tagline: "Recognizing 50 world landmarks so photos without GPS data can still be tagged",
+      category: "Deep Learning",
+      context: "Nanodegree project · Deep Learning",
+      problem:
+        "Photo services use location to suggest tags and organize photos, but many uploads have no location data. The task: infer the location by recognizing which of 50 landmarks a photo shows, and package the model in an app.",
+      methodology: [
+        "Built a data pipeline with augmentation, and a CNN from scratch (convolutional blocks with batch normalization, dropout), trained for 80 epochs with Adam and ReduceLROnPlateau.",
+        "Applied transfer learning: froze an ImageNet-pretrained ResNet18 and trained a new 50-class head, since about 5,000 training images is too few to learn visual features from scratch.",
+        "Exported the model with TorchScript and built a small app that takes an uploaded photo and shows the top-5 predicted landmarks with confidence scores.",
+        "Validated the code with the project's pytest suite.",
+      ],
+      technologies: ["Python", "PyTorch", "torchvision", "ResNet18", "TorchScript", "pytest"],
+      outcomes: [
+        "The CNN from scratch reached 69% test accuracy (868 of 1,250 images); transfer learning reached 71% (894 of 1,250).",
+        "In the app, wrong top-1 answers usually still had the right landmark in the top 5, with alternatives from the same visual category.",
+      ],
+      metric: { value: "71%", label: "test accuracy across 50 landmarks" },
+      links: {},
+    },
+    {
+      slug: "cifar10-image-classifier",
+      title: "CIFAR-10 Image Classifier",
+      tagline: "A PyTorch CNN that answers a build-or-buy question for an image recognition system",
+      category: "Deep Learning",
+      context: "Nanodegree project · Introduction to Machine Learning with PyTorch",
+      problem:
+        "A company had to decide whether to buy a vendor's image classifier, which claimed 70% accuracy, or build its own. The task: design a neural network for the CIFAR-10 benchmark (10 object classes) and make a recommendation from the results.",
+      methodology: [
+        "Built a VGG-style convolutional network in PyTorch: three convolutional blocks (64 → 128 → 256 channels) with batch normalization, then global average pooling and dropout, for about 1.15 million parameters.",
+        "Used data augmentation (random crops with 4-pixel padding and horizontal flips) and a 45,000 / 5,000 train-validation split, keeping the test set untouched for the final evaluation.",
+        "Trained for 30 epochs with SGD (Nesterov momentum, weight decay 5e-4) and a cosine-annealing learning rate, restoring the best validation weights before testing.",
+        "Measured per-class accuracy to see which classes the model confuses, then wrote a build-versus-buy recommendation.",
+      ],
+      technologies: ["Python", "PyTorch", "torchvision", "CNNs", "NumPy", "Matplotlib"],
+      outcomes: [
+        "91.62% accuracy on the 10,000-image test set, against the vendor's 70%: classification errors fell from 30% to 8.38%.",
+        "Validation (92.14%) and test (91.62%) accuracy were within half a point, showing the model generalizes well.",
+        "Recommended building in-house, noting that weaker classes (cat 83.7%, bird 87.1%) and real-world conditions would need further work before production.",
+      ],
+      metric: { value: "91.6%", label: "test accuracy (vendor: 70%)" },
+      links: {},
+    },
+    {
+      slug: "identify-customer-segments",
+      title: "Identify Customer Segments",
+      tagline: "Unsupervised learning to find who a mail-order company's customers really are",
+      category: "Unsupervised Learning",
+      context: "Nanodegree project · Introduction to Machine Learning with PyTorch",
+      problem:
+        "A German mail-order company wanted to know which parts of the population make up its core customer base, so it could target marketing where returns are highest. The data was real demographic data from Bertelsmann Arvato: 891,221 people and 85 features, plus 191,652 customers.",
+      methodology: [
+        "Assessed and cleaned the data: converted coded unknowns to missing values, dropped 6 columns above 20% missing, set aside rows with heavy missingness, re-encoded categorical features and engineered new features from mixed-type columns.",
+        "Packaged the cleaning in a reusable function, then imputed (most frequent value) and standardized the features.",
+        "Reduced 64 features to 30 principal components with PCA, keeping 87.96% of the variance, and interpreted what the top components represent.",
+        "Clustered the population into 12 segments with k-means, then mapped the customers onto the same segments using the already-fitted models.",
+      ],
+      technologies: ["Python", "pandas", "scikit-learn", "PCA", "k-means", "Matplotlib"],
+      outcomes: [
+        "Found a core segment that is 6.4% of the population but 22.9% of customers (3.6× overrepresented): older, more affluent, settled suburban homeowners.",
+        "Identified segments where the company is heavily underrepresented (one at 9.2% of the population but 0.7% of customers), showing where marketing spend is least likely to pay off.",
+      ],
+      metric: { value: "3.6×", label: "core segment overrepresentation" },
+      links: {},
+    },
+    {
+      slug: "finding-donors-charityml",
+      title: "Finding Donors for CharityML",
+      tagline: "Supervised learning to help a charity target likely donors",
+      category: "Supervised Learning",
+      context: "Nanodegree project · Introduction to Machine Learning with PyTorch",
+      problem:
+        "A charity wanted to focus its outreach on people likely to donate. Using 1994 U.S. Census data (45,222 records), the goal was to predict whether a person earns more than $50,000 a year, with an emphasis on precision so outreach isn't wasted.",
+      methodology: [
+        "Prepared the data: log-transformed skewed features, scaled numerical features with MinMaxScaler and one-hot encoded categories, giving 103 features.",
+        "Compared Gaussian Naive Bayes, Logistic Regression and AdaBoost against a naive baseline, using the F₀.₅ score to weight precision.",
+        "Tuned AdaBoost with GridSearchCV, then examined feature importance and tested a model trained on only the top 5 features.",
+        "Explained the chosen model and its trade-offs in plain language for a non-technical audience.",
+      ],
+      technologies: ["Python", "scikit-learn", "pandas", "NumPy", "AdaBoost", "GridSearchCV"],
+      outcomes: [
+        "Tuned AdaBoost reached 86.63% accuracy and an F₀.₅ score of 0.7425, against a naive baseline of 0.2917.",
+        "The top 5 features carried about 54% of the model's importance; a 5-feature model kept an F₀.₅ of 0.6973, a useful option if compute is constrained.",
+      ],
+      metric: { value: "0.74", label: "F₀.₅ score (baseline 0.29)" },
+      links: {},
+    },
+    {
+      slug: "ab-test-analysis",
+      title: "A/B Test: New Landing Page",
+      tagline: "Deciding whether to ship a new page from a 69,889-visit experiment",
+      category: "Statistics",
+      context: "Nanodegree project · Statistics for Data Analysis",
+      compact: true,
+      problem:
+        "A company ran an A/B test of a new landing page across the U.S., U.K. and Canada and needed a ship-or-don't recommendation it could trust.",
+      methodology: [
+        "Checked the experiment setup: 35,211 treatment and 34,678 control visits, randomized at first visit.",
+        "Measured the lift with a 500-iteration simulation under the null hypothesis and a 95% confidence interval.",
+        "Confirmed the result with a logistic regression controlling for country, and checked each market separately.",
+      ],
+      technologies: ["Python", "pandas", "statsmodels", "Hypothesis testing", "Logistic regression"],
+      outcomes: [
+        "Conversion rose from 10.53% to 15.53% (+5.01 points, 95% CI +4.5 to +5.5), consistent in all three markets.",
+        "Recommended shipping, with conditions: confirm test duration (the data had no timestamps), monitor by market for 2–4 weeks, and watch retention and revenue.",
+      ],
+      metric: { value: "+5.0 pts", label: "conversion lift" },
+      links: {},
+    },
+    {
+      slug: "salary-regression",
+      title: "Salary Modeling with Linear Regression",
+      tagline: "What experience, education and job title are each worth in pay",
+      category: "Statistics",
+      context: "Nanodegree project · Statistics for Data Analysis",
+      compact: true,
+      problem: "Explain what drives salary in a dataset of 375 employees, and put a dollar value with a confidence interval on each factor.",
+      methodology: [
+        "Cleaned the data (2 fully blank rows dropped; a likely data-entry error flagged rather than silently removed) and explored each feature against salary.",
+        "Fit an OLS model with statsmodels, removed three non-significant job-title flags, and checked multicollinearity (all VIFs below 2.5).",
+        "Checked residuals for normality and heteroscedasticity and documented the limits of the model.",
+      ],
+      technologies: ["Python", "pandas", "statsmodels", "OLS regression"],
+      outcomes: [
+        "The reduced model explains 91.4% of salary variation, with a typical prediction miss of about $14,200.",
+        "Each year of experience is worth about $5,104 (95% CI $4,756–$5,453); a PhD adds about $23,081 over a bachelor's.",
+      ],
+      metric: { value: "R² 0.91", label: "variance explained" },
+      links: {},
+    },
+    {
+      slug: "energy-emissions-wrangling",
+      title: "Clean Electricity vs. CO₂ Emissions",
+      tagline: "Wrangling two Our World in Data sources to test a climate-policy assumption",
+      category: "Data Analysis",
+      context: "Nanodegree project · Data Analyst",
+      compact: true,
+      problem:
+        "Do countries that generate more electricity from low-carbon sources emit less CO₂ per person, once energy use is taken into account? And how far has the world's electricity mix really shifted since 2000?",
+      methodology: [
+        "Gathered two datasets two ways (manual download and a programmatic HTTP request): 23,377 energy rows and 50,411 emissions rows.",
+        "Documented and fixed 4 quality and 3 tidiness issues: partial recent years, mismatched entities, aggregates mixed with countries, and source columns that were really values (reshaped with melt).",
+        "Merged into one tidy country-year table (201 countries) and stored raw and cleaned versions in CSV and SQLite.",
+      ],
+      technologies: ["Python", "pandas", "requests", "SQLite", "Matplotlib", "seaborn"],
+      outcomes: [
+        "Across countries the link is weak (r ≈ −0.19); within each country over time it roughly doubles (r ≈ −0.36). How much energy a population uses matters more than how it is generated.",
+        "Wind and solar rose to about 13% of world generation since 2000, but the fossil share fell only about 4 points.",
+      ],
+      metric: { value: "201", label: "countries in the cleaned dataset" },
+      links: {},
+    },
+    {
+      slug: "bike-share-findings",
+      title: "Bike-Share Rider Patterns",
+      tagline: "How subscribers and casual riders use Ford GoBike, told as a data story",
+      category: "Data Analysis",
+      context: "Nanodegree project · Data Analyst",
+      compact: true,
+      problem: "Explore 183,412 Ford GoBike trips from February 2019 and explain how annual subscribers and casual customers use the system differently.",
+      methodology: [
+        "Cleaned 680 records with implausible durations or ages (0.37%).",
+        "Explored the data with univariate, bivariate and multivariate charts, using a log scale for skewed trip durations and normalizing hourly activity within each rider type.",
+        "Turned the findings into an explanatory slide presentation.",
+      ],
+      technologies: ["Python", "pandas", "Matplotlib", "seaborn", "Data storytelling"],
+      outcomes: [
+        "The system runs on commuters: weekday peaks at 8 AM and 5 PM, and subscribers make 89.3% of trips.",
+        "Casual riders' trips are about 60% longer at the median (13.0 vs 8.2 minutes), but they share the commute peaks: a difference of degree, not kind.",
+      ],
+      metric: { value: "183k", label: "trips analyzed" },
+      links: {},
+    },
+    {
+      slug: "tmdb-movie-revenue",
+      title: "What Drives Movie Revenue?",
+      tagline: "Exploring budget, genre, runtime and ratings across 10,866 films",
+      category: "Data Analysis",
+      context: "Nanodegree project · Data Analyst",
+      compact: true,
+      problem: "Using TMDb data on 10,866 films (1960–2015), find which factors are associated with inflation-adjusted box office revenue.",
+      methodology: [
+        "Cleaned the data: treated zero budgets, revenues and runtimes as missing, removed a duplicate, and kept the inflation-adjusted financial columns.",
+        "Explored revenue's skewed distribution on a log scale and analyzed budget, genre, runtime and ratings against revenue.",
+        "Documented the limits, including that only 36% of films have both budget and revenue recorded.",
+      ],
+      technologies: ["Python", "pandas", "NumPy", "Matplotlib"],
+      outcomes: [
+        "Budget has a moderate association with revenue (r = 0.57), but bigger budgets widen the range of outcomes rather than guarantee a return.",
+        "Animation, Adventure and Fantasy lead on revenue; audience rating has only a weak association with it.",
+      ],
+      metric: { value: "r = 0.57", label: "budget–revenue correlation" },
+      links: {},
+    },
+    {
+      slug: "basketball-probabilities",
+      title: "Basketball Scoring Probabilities",
+      tagline: "Binomial and Bayesian probability on 1,434 NBA shot attempts",
+      category: "Statistics",
+      context: "Nanodegree project · Statistics for Data Analysis",
+      compact: true,
+      problem: "Use one player's 2022–23 season shot log to answer probability questions about future and past shots, and test whether the binomial model's assumptions hold.",
+      methodology: [
+        "Calculated relative-frequency probabilities for makes, misses and shot types.",
+        "Applied the binomial distribution to streak questions, and conditional probability and Bayes' theorem to what a made shot reveals.",
+        "Assessed the assumptions of constant probability and independent shots against how games are really played.",
+      ],
+      technologies: ["Python", "Probability", "Binomial distribution", "Bayes' theorem"],
+      outcomes: [
+        "Twos convert better (57.72% vs 41.86%), but threes score more per attempt (1.26 vs 1.15 points).",
+        "Given a made basket, Bayes' theorem moves the chance it was a three from 54.81% to 46.80%.",
+      ],
+      metric: { value: "1,434", label: "shots modeled" },
+      links: {},
+    },
+    {
+      slug: "sleep-health-statistics",
+      title: "Sleep Health & Lifestyle Statistics",
+      tagline: "Descriptive statistics on 374 respondents, explained plainly",
+      category: "Statistics",
+      context: "Nanodegree project · Statistics for Data Analysis",
+      compact: true,
+      problem: "Describe a sleep health and lifestyle dataset (374 respondents, 13 variables) and explain what its center, spread, shape and outliers say.",
+      methodology: [
+        "Classified variable types (continuous, discrete, ordinal, nominal).",
+        "Computed measures of center and spread, including variance, standard deviation and IQR, and examined distribution shape.",
+        "Identified outliers with the 1.5 × IQR rule and judged them in context.",
+      ],
+      technologies: ["Python", "pandas", "Descriptive statistics"],
+      outcomes: [
+        "Showed why the IQR (2,400 steps) is a more honest summary of daily steps than the 7,000-step range.",
+        "Flagged 15 heart-rate outliers as artifacts of a narrow IQR, not clinically unusual readings.",
+      ],
+      metric: { value: "374", label: "respondents profiled" },
+      links: {},
+    },
+  ] satisfies Project[] as Project[],
+
+  // ── Experience & education ───────────────────────────────────────────────
+  experience: [
+    {
+      role: "[Your current IT role]",
+      company: "[Company]",
+      location: "[City / Remote]",
+      start: "[Mon YYYY]",
+      end: "Present",
+      summary: "[One sentence on scope: the systems, users or team you support.]",
+      highlights: [
+        "[An outcome with a number, e.g. reduced ticket resolution time by X%, kept N systems at 99.9% uptime]",
+        "[Anything AI-adjacent: automation, scripting, data work, or AI tools you introduced]",
+      ],
+      stack: ["[Tech]", "[Tech]"],
+    },
+    {
+      role: "[Previous IT role]",
+      company: "[Company]",
+      location: "[City / Remote]",
+      start: "[Mon YYYY]",
+      end: "[Mon YYYY]",
+      summary: "[One sentence on scope.]",
+      highlights: ["[Achievement with a number]", "[Achievement]"],
+      stack: ["[Tech]", "[Tech]"],
+    },
+  ] satisfies Experience[] as Experience[],
+
+  education: [
+    {
+      degree: "Master's degree in Artificial Intelligence (in progress)",
+      school: "Udacity × Woolf",
+      start: "[YYYY]",
+      end: "Expected [YYYY]",
+      details: "[Optional: exact degree title as it will appear on your diploma, focus area, capstone]",
+    },
+    {
+      degree: "[Earlier degree or diploma, if any]",
+      school: "[Institution]",
+      start: "[YYYY]",
+      end: "[YYYY]",
+    },
+  ] satisfies Education[] as Education[],
+
+  // ── Credentials ───────────────────────────────────────────────────────────
+  certifications: [
+    {
+      name: "Agentic AI Nanodegree",
+      issuer: "Udacity",
+      date: "In progress",
+    },
+    {
+      name: "Ethics in AI (AI Master's Program)",
+      issuer: "Udacity",
+      date: "Nov 2026",
+      href: "https://www.udacity.com/certificate/e/599affee-c8ed-11f1-8c36-a33a1f798167",
+    },
+    {
+      name: "Statistics for Data Analysis Nanodegree",
+      issuer: "Udacity",
+      date: "Nov 2026",
+      href: "https://www.udacity.com/certificate/e/f2f71e36-a2ee-11f1-adab-237ec599f186",
+    },
+    {
+      name: "Generative AI Nanodegree",
+      issuer: "Udacity",
+      date: "Oct 2026",
+      href: "https://www.udacity.com/certificate/e/af56ea5a-b5cf-11f1-8448-6b112815674e",
+    },
+    {
+      name: "Deep Learning Nanodegree",
+      issuer: "Udacity",
+      date: "Sep 2026",
+      href: "https://www.udacity.com/certificate/e/a8b07064-a14c-11f1-83d8-8b5889776f6a",
+    },
+    {
+      name: "Introduction to Machine Learning with PyTorch Nanodegree",
+      issuer: "Udacity",
+      date: "Sep 2026",
+      href: "https://www.udacity.com/certificate/e/7ebe4f1c-99ca-11f1-83c2-1fadfc8cc9bb",
+    },
+    {
+      name: "Data Analyst Nanodegree",
+      issuer: "Udacity",
+      date: "Aug 2026",
+      href: "https://www.udacity.com/certificate/e/aebce4f4-9ce9-11f1-b3d5-fb01f598fe8e",
+    },
+  ] satisfies Credential[] as Credential[],
+
+  achievements: [
+    { title: "[Achievement, e.g. Conference talk, publication, award, open-source milestone]", context: "[Where / who recognized it]", date: "[YYYY]" },
+    { title: "[Achievement]", context: "[Context]", date: "[YYYY]" },
+  ] satisfies Achievement[] as Achievement[],
+
+  // ── Résumé & contact ──────────────────────────────────────────────────────
+  /** Replace /public/resume.pdf with your own file (keep the same name or update this path). */
+  resume: { href: "/resume.pdf", updated: "[Month YYYY]" },
+
+  contact: {
+    email: "[you@example.com]",
+    linkedin: "https://www.linkedin.com/in/[username]",
+    github: "https://github.com/[username]",
+    /** Optional: calendar booking link (Cal.com, Calendly). Leave empty to hide. */
+    calendar: "",
+    pitch: "I'm looking for [e.g. AI / ML engineering roles] where an IT background and formal AI training both count. If that sounds like your team, I'd like to hear from you.",
+  },
+
+  // ── SEO ───────────────────────────────────────────────────────────────────
+  seo: {
+    description:
+      "Pascal Egbenda: IT professional moving into AI, pursuing a master's in Artificial Intelligence (Udacity × Woolf). AI projects, skills and experience.",
+    keywords: ["AI engineer", "machine learning", "IT professional", "master's in artificial intelligence", "[specialization]"],
+  },
+};
+
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://egbenda.com").replace(/\/$/, "");
+
+/** True when a string is still an unfilled [placeholder] or an empty value. */
+export function isPlaceholder(value?: string | null): boolean {
+  return !value || /\[[^\]]+\]/.test(value);
+}

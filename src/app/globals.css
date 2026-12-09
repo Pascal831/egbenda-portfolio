@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   Change the accent here to rebrand the whole site. Values are RGB-free hex
+   so they are easy to edit; contrast was checked against both backgrounds. */
+:root {
+  --bg: #f7f7f4;
+  --bg-elevated: #ffffff;
+  --fg: #0c0d10;
+  --fg-muted: #4a4f5c;
+  --fg-subtle: #6b7180;
+  --line: #e2e2dc;
+  --accent: #0b7a64;
+  --accent-fg: #ffffff;
+  --accent-soft: #d9f2ea;
+  --signal: #b45309;
+  --grid: rgba(12, 13, 16, 0.045);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #07080b;
+  --bg-elevated: #0e1015;
+  --fg: #ecedf0;
+  --fg-muted: #a3a8b4;
+  --fg-subtle: #8a909c;
+  --line: #1d2029;
+  --accent: #5eead4;
+  --accent-fg: #04201a;
+  --accent-soft: #0d2a25;
+  --signal: #fbbf24;
+  --grid: rgba(236, 237, 240, 0.035);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Faint engineering grid used behind the hero. */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--fg) 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Cursor-following spotlight for project cards (position set from JS). */
+  .spotlight {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--accent) 14%, transparent),
+      transparent 60%
+    );
+  }
+  .placeholder-mark {
+    text-decoration: underline dashed color-mix(in oklab, var(--signal) 70%, transparent);
+    text-underline-offset: 4px;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(4px);
+  }
+}
