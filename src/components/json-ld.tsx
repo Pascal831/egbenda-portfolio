@@ -2,7 +2,7 @@ import { profile, siteUrl, isPlaceholder } from "@/content/profile";
 
 /** schema.org Person data so search engines understand who the site is about. */
 export function JsonLd() {
-  const sameAs = [profile.contact.linkedin, profile.contact.github].filter((u) => !isPlaceholder(u));
+  const sameAs = [profile.contact.github].filter((u) => !isPlaceholder(u));
   const data = {
     "@context": "https://schema.org",
     "@type": "Person",

@@ -35,7 +35,7 @@ ai-portfolio/
 │   │   ├── experience.tsx   ← work history + education
 │   │   ├── credentials.tsx  ← certifications + achievements
 │   │   ├── resume.tsx       ← résumé download band
-│   │   ├── contact.tsx      ← email (mailto + copy), LinkedIn, GitHub, optional calendar
+│   │   ├── contact.tsx      ← email (mailto + copy), GitHub, optional calendar
 │   │   ├── footer.tsx, section.tsx, smart-link.tsx, icons.tsx, theme-toggle.tsx,
 │   │   └── json-ld.tsx, motion-provider.tsx
 │   ├── content/
@@ -103,7 +103,7 @@ In order of preference:
 3. **`firstname.dev`** or **`firstnamelastname.dev`**: good for engineering-leaning profiles. `.dev` requires HTTPS, which Vercel provides.
 4. If your name is taken: add a middle initial (`janemdoe.com`), or a short professional suffix (`janedoe.tech`, `janedoeai.com`). Avoid hyphens, numbers and trendy words that will date.
 
-Also buy the `.com` if you pick another extension and redirect it, match the handle to your GitHub and LinkedIn where possible, and turn on auto-renew and WHOIS privacy.
+Also buy the `.com` if you pick another extension and redirect it, match the handle to your GitHub where possible, and turn on auto-renew and WHOIS privacy.
 
 ## 6. What's built in
 
@@ -115,6 +115,6 @@ Also buy the `.com` if you pick another extension and redirect it, match the han
 
 ## 7. Known limitations
 
-- No contact form: contact is email (mailto + copy), LinkedIn, GitHub and an optional calendar link. Adding a form needs a service such as Resend or Formspree plus spam protection.
+- No contact form: contact is email (mailto + copy), GitHub and an optional calendar link. Adding a form needs a service such as Resend or Formspree plus spam protection.
 - No Content-Security-Policy header yet, because the theme bootstrap is an inline script. Add a nonce-based CSP if your security review requires one.
 - No blog or multi-page routes. The architecture supports adding them under `src/app/`.

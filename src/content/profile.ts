@@ -72,7 +72,7 @@ export const profile = {
   /** Short form used in the navbar logo and monogram. */
   initials: "PE",
   title: "IT Professional · AI Practitioner",
-  location: "[City, Country] · [Open to remote / hybrid]",
+  location: "Shoreview, MN",
   /** Set to an image in /public/images (square, ≥ 800px) or leave null to show a monogram. */
   photo: "/images/pascal-egbenda.jpg" as string | null,
   availability: "[Open to AI / ML roles, e.g. Junior AI Engineer, ML Engineer]",
@@ -677,8 +677,7 @@ export const profile = {
   resume: { href: "/resume.pdf", updated: "[Month YYYY]" },
 
   contact: {
-    email: "[you@example.com]",
-    linkedin: "https://www.linkedin.com/in/[username]",
+    email: "pegbenda1@gmail.com",
     github: "https://github.com/Pascal831",
     /** Optional: calendar booking link (Cal.com, Calendly). Leave empty to hide. */
     calendar: "",

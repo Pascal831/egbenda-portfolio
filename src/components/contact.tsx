@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { profile, isPlaceholder } from "@/content/profile";
 import { Reveal, Section } from "./section";
-import { ArrowUpRight, Calendar, Check, Copy, GitHub, LinkedIn, Mail } from "./icons";
+import { ArrowUpRight, Calendar, Check, Copy, GitHub, Mail, MapPin } from "./icons";
 import { SmartLink } from "./smart-link";
 
 export function Contact() {
@@ -21,9 +21,9 @@ export function Contact() {
     }
   }
 
-  const channels = [
-    { label: "LinkedIn", detail: "Professional profile", href: contact.linkedin, icon: LinkedIn },
+  const channels: { label: string; detail: string; href?: string; icon: (p: React.SVGProps<SVGSVGElement>) => React.ReactNode }[] = [
     { label: "GitHub", detail: "Code and open source", href: contact.github, icon: GitHub },
+    ...(!isPlaceholder(profile.location) ? [{ label: "Based in", detail: profile.location, icon: MapPin }] : []),
     ...(contact.calendar ? [{ label: "Book a call", detail: "30-minute intro", href: contact.calendar, icon: Calendar }] : []),
   ];
 
@@ -71,26 +71,38 @@ export function Contact() {
           {channels.map((c, i) => (
             <li key={c.label}>
               <Reveal delay={i * 0.06}>
-                <SmartLink
-                  href={c.href}
-                  className="group flex items-center justify-between rounded-3xl border border-line bg-elevated p-6 transition-colors hover:border-accent/60"
-                >
-                  <span className="flex items-center gap-4">
-                    <span className="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
-                      <c.icon />
-                    </span>
-                    <span>
-                      <span className="block font-medium">{c.label}</span>
-                      <span className="block text-sm text-muted">{c.detail}</span>
-                    </span>
-                  </span>
-                  <ArrowUpRight className="text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-                </SmartLink>
+                {c.href ? (
+                  <SmartLink
+                    href={c.href}
+                    className="group flex items-center justify-between rounded-3xl border border-line bg-elevated p-6 transition-colors hover:border-accent/60"
+                  >
+                    <ChannelBody {...c} />
+                    <ArrowUpRight className="text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                  </SmartLink>
+                ) : (
+                  <div className="flex items-center rounded-3xl border border-line bg-elevated p-6">
+                    <ChannelBody {...c} />
+                  </div>
+                )}
               </Reveal>
             </li>
           ))}
         </ul>
       </div>
     </Section>
+  );
+}
+
+function ChannelBody({ label, detail, icon: Icon }: { label: string; detail: string; icon: (p: React.SVGProps<SVGSVGElement>) => React.ReactNode }) {
+  return (
+    <span className="flex items-center gap-4">
+      <span className="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
+        <Icon />
+      </span>
+      <span>
+        <span className="block font-medium">{label}</span>
+        <span className="block text-sm text-muted">{detail}</span>
+      </span>
+    </span>
   );
 }
