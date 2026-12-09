@@ -1,49 +1,51 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { Close, Menu } from "./icons";
 
 export const navItems = [
-  { id: "about", label: "About" },
-  { id: "expertise", label: "Expertise" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "credentials", label: "Credentials" },
-  { id: "contact", label: "Contact" },
+  { id: "work", label: "Work", href: "/work" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "credentials", label: "Credentials", href: "/#credentials" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
-  const [active, setActive] = useState<string>("");
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const [active, setActive] = useState<string>(pathname.startsWith("/work") ? "work" : "");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  // Highlight the section currently in view.
+  // On the home page, highlight the section currently in view.
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (!onHome) return () => window.removeEventListener("scroll", onScroll);
+
     const sections = navItems
       .map((n) => document.getElementById(n.id))
       .filter((el): el is HTMLElement => Boolean(el));
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
     );
     sections.forEach((s) => observer.observe(s));
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-      if (window.scrollY < window.innerHeight * 0.5) setActive("");
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const onTop = () => window.scrollY < window.innerHeight * 0.5 && setActive("");
+    window.addEventListener("scroll", onTop, { passive: true });
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onTop);
     };
-  }, []);
+  }, [onHome]);
 
   // Close the mobile menu with Escape.
   useEffect(() => {
@@ -56,49 +58,47 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300",
-        scrolled || open
-          ? "border-b border-line bg-bg/80 backdrop-blur-xl"
-          : "border-b border-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+        scrolled || open ? "border-b border-line bg-bg/85 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="group flex items-center gap-2.5 font-medium" aria-label={`${profile.name}, back to top`}>
-          <span className="grid size-8 place-items-center rounded-lg border border-line bg-elevated font-mono text-xs text-accent transition-colors group-hover:border-accent">
-            {profile.initials}
-          </span>
-          <span className="hidden text-sm sm:inline">{profile.name}</span>
-        </a>
+        <Link href="/" className="group flex items-center gap-1 font-display text-xl tracking-tight">
+          {profile.name}
+          <span className="size-1.5 translate-y-1.5 rounded-full bg-accent" aria-hidden />
+          <span className="sr-only"> (home)</span>
+        </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
             <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                aria-current={active === item.id ? "true" : undefined}
+              <Link
+                href={item.href}
+                aria-current={active === item.id ? (item.id === "work" ? "page" : "true") : undefined}
                 className={cn(
-                  "relative rounded-full px-3.5 py-2 text-sm transition-colors",
-                  active === item.id ? "text-fg" : "text-muted hover:text-fg",
+                  "rounded-full px-3.5 py-2 text-sm transition-colors",
+                  active === item.id ? "bg-accent-soft text-fg" : "text-muted hover:text-fg",
                 )}
               >
-                {active === item.id && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-accent-soft"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                  />
-                )}
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
+          <li className="ml-2">
+            <a
+              href={profile.resume.href}
+              className="rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-accent"
+            >
+              Résumé
+            </a>
+          </li>
         </ul>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-full border border-line md:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -109,29 +109,17 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden px-5 md:hidden"
-          >
-            {navItems.map((item) => (
-              <li key={item.id} className="border-t border-line first:border-t-0">
-                <a
-                  href={`#${item.id}`}
-                  onClick={() => setOpen(false)}
-                  className="block py-4 text-lg text-muted hover:text-fg"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+      {open && (
+        <ul id="mobile-menu" className="px-5 pb-2 md:hidden">
+          {[...navItems, { id: "resume", label: "Résumé (PDF)", href: profile.resume.href }].map((item) => (
+            <li key={item.id} className="border-t border-line first:border-t-0">
+              <a href={item.href} onClick={() => setOpen(false)} className="block py-4 text-lg text-muted hover:text-fg">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </header>
   );
 }

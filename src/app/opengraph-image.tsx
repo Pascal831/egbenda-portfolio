@@ -1,5 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { profile } from "@/content/profile";
+import { profile, siteUrl } from "@/content/profile";
 
 export const dynamic = "force-static";
 export const alt = `${profile.name} · ${profile.title}`;
@@ -7,7 +9,13 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /** Social share card, generated at build time from your profile. */
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const photo = profile.photo
+    ? `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public", profile.photo))).toString("base64")}`
+    : null;
+  const serif = await readFile(join(process.cwd(), "src/app/fonts/InstrumentSerif-Regular.woff")).catch(() => null);
+  const host = siteUrl.replace(/^https?:\/\//, "");
+
   return new ImageResponse(
     (
       <div
@@ -15,25 +23,32 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 80,
-          background: "#07080b",
+          alignItems: "center",
+          gap: 64,
+          padding: 72,
+          background: "#0a0c10",
           color: "#ecedf0",
-          backgroundImage:
-            "radial-gradient(circle at 85% 20%, rgba(94,234,212,0.22), transparent 45%), radial-gradient(circle at 10% 90%, rgba(94,234,212,0.08), transparent 40%)",
+          backgroundImage: "radial-gradient(circle at 90% 10%, rgba(95,212,191,0.18), transparent 45%)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: "#5eead4" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 99, background: "#5eead4" }} />
-          {profile.availability}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>{profile.name}</div>
-          <div style={{ fontSize: 38, color: "#a3a8b4" }}>{profile.title}</div>
+        {photo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photo} width={300} height={375} style={{ borderRadius: 24, objectFit: "cover", border: "2px solid #1f232c" }} alt="" />
+        )}
+        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 24, color: "#f2b45a" }}>
+            <div style={{ width: 12, height: 12, borderRadius: 99, background: "#f2b45a" }} />
+            {profile.availability}
+          </div>
+          <div style={{ fontSize: 84, marginTop: 24, fontFamily: serif ? "Instrument Serif" : "serif", letterSpacing: -1, lineHeight: 1 }}>
+            {profile.name}
+          </div>
+          <div style={{ fontSize: 32, marginTop: 20, color: "#5fd4bf" }}>{profile.title}</div>
+          <div style={{ fontSize: 30, marginTop: 28, color: "#a3a8b4", lineHeight: 1.3 }}>{profile.hero.headline}</div>
+          <div style={{ fontSize: 22, marginTop: 40, color: "#8a909c" }}>{host}</div>
         </div>
       </div>
     ),
-    size,
+    { ...size, ...(serif ? { fonts: [{ name: "Instrument Serif", data: serif, weight: 400 as const, style: "normal" as const }] } : {}) },
   );
 }
