@@ -4,7 +4,7 @@ How subscribers and casual riders use Ford GoBike, told as a data story.
 
 - **Program:** Udacity Data Analyst Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

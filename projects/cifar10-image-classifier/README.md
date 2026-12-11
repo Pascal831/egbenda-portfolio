@@ -4,7 +4,7 @@ A PyTorch CNN that answers a build-or-buy question for an image recognition syst
 
 - **Program:** Udacity Introduction to Machine Learning with PyTorch Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

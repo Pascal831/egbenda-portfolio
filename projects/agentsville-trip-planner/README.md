@@ -4,7 +4,7 @@ An agent that plans a trip, checks its own work, and revises it from feedback.
 
 - **Program:** Udacity Agentic AI Nanodegree (in progress)
 - **Completed:** Nov 2026
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

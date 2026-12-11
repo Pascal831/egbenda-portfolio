@@ -1,6 +1,6 @@
 # Udacity AI & data projects
 
-Code for the projects shown on [egbenda.com](https://egbenda.com), from my master's in AI (Udacity × Woolf) and Udacity Nanodegrees. Each folder holds the notebooks and code as I submitted them.
+Code for the projects shown on [pascalegbenda.com](https://pascalegbenda.com), from my master's in AI (Udacity × Woolf) and Udacity Nanodegrees. Each folder holds the notebooks and code as I submitted them.
 
 ## Generative AI
 

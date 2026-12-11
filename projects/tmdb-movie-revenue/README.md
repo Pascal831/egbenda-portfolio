@@ -4,7 +4,7 @@ Exploring budget, genre, runtime and ratings across 10,866 films.
 
 - **Program:** Udacity Data Analyst Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

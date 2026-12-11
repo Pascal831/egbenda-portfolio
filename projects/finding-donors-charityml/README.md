@@ -4,7 +4,7 @@ Supervised learning to help a charity target likely donors.
 
 - **Program:** Udacity Introduction to Machine Learning with PyTorch Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

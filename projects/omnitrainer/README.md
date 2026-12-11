@@ -4,7 +4,7 @@ A multimodal customer service trainer with AI moderation on every message.
 
 - **Program:** Udacity Generative AI Nanodegree
 - **Completed:** Oct 2026
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

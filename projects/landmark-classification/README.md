@@ -4,7 +4,7 @@ Recognizing 50 world landmarks so photos without GPS data can still be tagged.
 
 - **Program:** Udacity Deep Learning Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 
