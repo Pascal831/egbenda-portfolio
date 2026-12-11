@@ -4,7 +4,7 @@ Reinforcement learning (GRPO) with LoRA to teach a 3B model step-by-step reasoni
 
 - **Program:** Udacity Generative AI Nanodegree
 - **Completed:** Sep 2026
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

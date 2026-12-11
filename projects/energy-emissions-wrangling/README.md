@@ -4,7 +4,7 @@ Wrangling two Our World in Data sources to test a climate-policy assumption.
 
 - **Program:** Udacity Data Analyst Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

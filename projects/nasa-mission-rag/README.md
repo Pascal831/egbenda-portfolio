@@ -4,7 +4,7 @@ A RAG chat system grounded in Apollo 11, Apollo 13 and Challenger mission record
 
 - **Program:** Udacity Generative AI Nanodegree
 - **Completed:** Oct 2026
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

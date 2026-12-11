@@ -4,7 +4,7 @@ What experience, education and job title are each worth in pay.
 
 - **Program:** Udacity Statistics for Data Analysis Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

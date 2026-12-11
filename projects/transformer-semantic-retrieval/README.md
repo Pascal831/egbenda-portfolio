@@ -4,7 +4,7 @@ Comparing keyword, Word2Vec and transformer search as the retrieval layer of a R
 
 - **Program:** Udacity Deep Learning Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

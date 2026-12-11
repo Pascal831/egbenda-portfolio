@@ -4,7 +4,7 @@ Binomial and Bayesian probability on 1,434 NBA shot attempts.
 
 - **Program:** Udacity Statistics for Data Analysis Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

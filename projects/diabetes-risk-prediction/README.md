@@ -4,7 +4,7 @@ A PyTorch neural network to help prioritize patients for diabetes testing.
 
 - **Program:** Udacity Deep Learning Nanodegree
 - **Completed:** 
-- **Write-up:** [egbenda.com](https://egbenda.com/#projects)
+- **Write-up:** [pascalegbenda.com](https://pascalegbenda.com/#projects)
 
 ## What's here
 

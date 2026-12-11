@@ -791,7 +791,7 @@ export const projectGroups: Record<string, string[]> = {
 /** The date the site's content last changed; used in the sitemap. Bump it when you edit content. */
 export const contentUpdated = "2026-12-09";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://pascal.egbenda.com").replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://pascalegbenda.com").replace(/\/$/, "");
 
 /** True when a string is still an unfilled [placeholder] or an empty value. */
 export function isPlaceholder(value?: string | null): boolean {
