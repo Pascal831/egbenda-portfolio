@@ -32,7 +32,7 @@ export function Contact() {
     <Section
       id="contact"
       eyebrow="Contact"
-      title={<>Hiring for a junior AI role? <span className="text-accent">Let&apos;s talk.</span></>}
+      title={<>Hiring for an AI role? <span className="text-accent">Let&apos;s talk.</span></>}
       intro={contact.pitch}
     >
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">

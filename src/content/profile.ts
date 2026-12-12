@@ -79,7 +79,7 @@ export const profile = {
   location: "Shoreview, MN",
   /** Set to an image in /public/images (square, ≥ 800px) or leave null to show a monogram. */
   photo: "/images/pascal-egbenda.jpg" as string | null,
-  availability: "Open to junior AI roles",
+  availability: "Open to AI roles",
 
   // ── Hero ──────────────────────────────────────────────────────────────────
   hero: {
@@ -87,7 +87,7 @@ export const profile = {
     /** Keep it to one sentence about the outcome you create, not the tools you use. */
     headline: "Practical AI, built with an IT professional's discipline.",
     intro:
-      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 19 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for a junior AI role.",
+      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 19 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
     /** Three hand-picked results for the hero, each linking to its case study. */
     highlights: [
       { slug: "nasa-mission-rag", value: "0.52 → 0.78", label: "answers grounded in their sources (faithfulness)" },
@@ -119,7 +119,7 @@ export const profile = {
       { year: "2021", text: "Led IT service desk operations at the National Communications Authority and cut service disruptions by 25%" },
       { year: "2025", text: "Joined Acadia Healthcare in St. Paul, MN as an IT Support Technician" },
       { year: "2026", text: "Completed five Udacity Nanodegrees in AI and data, and earned CompTIA A+ and Security+" },
-      { year: "Now", text: "Pursuing a master's in AI with Udacity and Woolf, taking the Agentic AI Nanodegree and moving into a junior AI role" },
+      { year: "Now", text: "Pursuing a master's in AI with Udacity and Woolf, taking the Agentic AI Nanodegree and moving into an AI role" },
     ],
   },
 
@@ -766,7 +766,7 @@ export const profile = {
     github: "https://github.com/Pascal831",
     /** Optional: calendar booking link (Cal.com, Calendly). Leave empty to hide. */
     calendar: "",
-    pitch: "I'm looking for junior AI roles where an IT background and formal AI training both count. If that sounds like your team, I'd like to hear from you.",
+    pitch: "I'm looking for AI roles where an IT background and formal AI training both count. If that sounds like your team, I'd like to hear from you.",
   },
 
   // ── SEO ───────────────────────────────────────────────────────────────────
