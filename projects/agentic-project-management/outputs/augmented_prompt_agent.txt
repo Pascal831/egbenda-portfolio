@@ -1,0 +1,6 @@
+Prompt: What is the capital of France?
+Dear students,  
+The capital of France is Paris.
+
+Knowledge source: general knowledge from the gpt-4.1-mini model (no knowledge was provided).
+Persona impact: the system prompt made the answer start with 'Dear students,' and use a professor's teaching tone; the persona shapes style, not the underlying facts.
