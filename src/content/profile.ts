@@ -87,7 +87,7 @@ export const profile = {
     /** Keep it to one sentence about the outcome you create, not the tools you use. */
     headline: "Practical AI, built with an IT professional's discipline.",
     intro:
-      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 19 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
+      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 20 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
     /** Three hand-picked results for the hero, each linking to its case study. */
     highlights: [
       { slug: "nasa-mission-rag", value: "0.52 → 0.78", label: "answers grounded in their sources (faithfulness)" },
@@ -246,6 +246,30 @@ export const profile = {
       ],
       metric: { value: "~90%", label: "correct answers in training (from ~64%)" },
       links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/teaching-llm-to-count" },
+    },
+    {
+      slug: "agentic-project-management",
+      title: "AI-Powered Agentic Workflow for Project Management",
+      tagline: "A team of AI agents that turns a product spec into user stories, features and engineering tasks",
+      category: "Agentic AI",
+      date: "Dec 2026",
+      context: "Nanodegree project · Agentic AI (in progress)",
+      problem:
+        "Turning a product spec into a development plan is slow, repetitive work for a technical project manager: write the user stories, group them into features, then break them into engineering tasks. The goal was a reusable library of AI agents, and a general-purpose workflow built from it, that produces that plan for any product, piloted on an Email Router that triages customer support email.",
+      methodology: [
+        "Built a library of seven reusable agent classes in Python on the OpenAI API: direct prompting, persona prompting, knowledge-augmented prompting, RAG over embedded text chunks, an evaluation agent, an embedding-based routing agent and an action-planning agent, each tested with its own script and recorded output.",
+        "Assembled them into a workflow: the action-planning agent breaks the project manager's request into steps, and the routing agent sends each step to the closest-matching team (Product Manager, Program Manager or Development Engineer) by embedding similarity.",
+        "Gave every team a worker agent and an evaluator agent with strict format criteria; the evaluator rejects weak answers and writes correction instructions, for up to ten rounds per step.",
+        "Passed each team's approved output forward as context, so features are built from the real user stories and tasks reference them, then assembled the results into one consolidated plan.",
+      ],
+      technologies: ["Python", "OpenAI API", "Multi-agent systems", "Embeddings", "RAG", "LLM-as-judge evaluation", "Prompt engineering"],
+      outcomes: [
+        "The workflow ran all six planned steps, and every team's output was approved by its evaluator, five of them on the first round.",
+        "Produced a consolidated plan for the Email Router: 8 user stories, 5 product features and 12 engineering tasks with acceptance criteria, effort estimates and dependencies.",
+        "Rewrote the routing descriptions after finding that embedding similarity ignores negation (\"does not write stories\" still matches \"stories\"), so each team's description leans only on its own key term.",
+      ],
+      metric: { value: "8 · 5 · 12", label: "stories, features and tasks generated" },
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/agentic-project-management" },
     },
     {
       slug: "agentsville-trip-planner",
@@ -773,7 +797,7 @@ export const profile = {
   seo: {
     title: "Pascal Egbenda — AI Practitioner: LLM Apps, RAG & Agents",
     description:
-      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 19 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
+      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 20 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
   },
 };
 
@@ -782,14 +806,14 @@ export const featuredSlugs = ["nasa-mission-rag", "agentsville-trip-planner", "t
 
 /** Filter groups for the AI projects on /work (compact data projects are listed separately). */
 export const projectGroups: Record<string, string[]> = {
-  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "agentsville-trip-planner", "transformer-semantic-retrieval"],
+  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "agentic-project-management", "agentsville-trip-planner", "transformer-semantic-retrieval"],
   "Deep learning & vision": ["handwritten-captcha-generator", "diabetes-risk-prediction", "landmark-classification", "cifar10-image-classifier"],
   "Classic ML": ["identify-customer-segments", "finding-donors-charityml"],
   "Responsible AI": ["ai-ethics-budget-prediction"],
 };
 
 /** The date the site's content last changed; used in the sitemap. Bump it when you edit content. */
-export const contentUpdated = "2026-12-09";
+export const contentUpdated = "2026-12-13";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pascalegbenda.com").replace(/\/$/, "");
 

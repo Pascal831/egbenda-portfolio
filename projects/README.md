@@ -36,4 +36,5 @@ Code for the projects shown on [pascalegbenda.com](https://pascalegbenda.com), f
 
 ## Agentic AI (in progress)
 
+- [AI-Powered Agentic Workflow for Project Management](agentic-project-management/): Planning, routing and evaluator agents that turn a product spec into a project plan
 - [AgentsVille Trip Planner](agentsville-trip-planner/): An agent that plans a trip, checks its own work, and revises it from feedback
