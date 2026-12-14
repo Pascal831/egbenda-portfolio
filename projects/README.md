@@ -36,5 +36,6 @@ Code for the projects shown on [pascalegbenda.com](https://pascalegbenda.com), f
 
 ## Agentic AI (in progress)
 
+- [UdaPlay: AI Research Agent for Video Games](udaplay-research-agent/): An agent that answers from its own vector database, judges the results, and searches the web when they fall short
 - [AI-Powered Agentic Workflow for Project Management](agentic-project-management/): Planning, routing and evaluator agents that turn a product spec into a project plan
 - [AgentsVille Trip Planner](agentsville-trip-planner/): An agent that plans a trip, checks its own work, and revises it from feedback

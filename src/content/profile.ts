@@ -87,7 +87,7 @@ export const profile = {
     /** Keep it to one sentence about the outcome you create, not the tools you use. */
     headline: "Practical AI, built with an IT professional's discipline.",
     intro:
-      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 20 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
+      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 21 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
     /** Three hand-picked results for the hero, each linking to its case study. */
     highlights: [
       { slug: "nasa-mission-rag", value: "0.52 → 0.78", label: "answers grounded in their sources (faithfulness)" },
@@ -246,6 +246,30 @@ export const profile = {
       ],
       metric: { value: "~90%", label: "correct answers in training (from ~64%)" },
       links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/teaching-llm-to-count" },
+    },
+    {
+      slug: "udaplay-research-agent",
+      title: "UdaPlay: AI Research Agent for Video Games",
+      tagline: "An agent that answers from its own game database, checks whether that's enough, and searches the web when it isn't",
+      category: "Agentic AI",
+      date: "Dec 2026",
+      context: "Nanodegree project · Agentic AI (in progress)",
+      problem:
+        "A research assistant for the video game industry has to answer questions about release dates, platforms and publishers accurately. A local knowledge base is fast and trustworthy but limited, and the web covers everything but is noisy. The goal was an agent that uses its own data first, recognizes when that data can't answer the question, and only then searches the web, citing its source either way.",
+      methodology: [
+        "Built the offline RAG layer: indexed 15 game records (name, platform, genre, publisher, year, description) into a persistent ChromaDB collection with OpenAI embeddings, folding every field into the indexed text so searches by publisher or genre also match.",
+        "Wrote three tools: retrieve_game for semantic search, evaluate_retrieval, an LLM-as-judge that returns a structured Pydantic verdict (useful, reason, confidence), and game_web_search on the Tavily API with source URLs.",
+        "Built a tool-calling agent on gpt-4o-mini with per-session conversation state, instructed to always retrieve and evaluate before searching the web, and to rewrite follow-ups like \"Who published it?\" into standalone queries.",
+        "Returned a structured answer for every question (answer, sources, confidence, tools used), and rebuilt the same process as an explicit state machine whose branch after evaluation is decided in code, so the fallback is guaranteed.",
+      ],
+      technologies: ["Python", "OpenAI API", "ChromaDB", "RAG", "Tool calling", "LLM-as-judge evaluation", "Tavily web search", "Pydantic", "State machines"],
+      outcomes: [
+        "All five test questions took the right path: the three covered by the database (including a follow-up that only makes sense with conversation history) were answered from it, and the two it couldn't answer fell back to the web.",
+        "The judge correctly rejected near misses, such as other PlayStation 5 games returned for a Mortal Kombat X question, instead of letting the agent answer from the wrong records.",
+        "Answers from the local database cost about 3,000 tokens; the web fallback about 5,500, so checking local data first keeps most questions cheaper.",
+      ],
+      metric: { value: "5 / 5", label: "test questions routed to the right source" },
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/udaplay-research-agent" },
     },
     {
       slug: "agentic-project-management",
@@ -797,7 +821,7 @@ export const profile = {
   seo: {
     title: "Pascal Egbenda — AI Practitioner: LLM Apps, RAG & Agents",
     description:
-      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 20 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
+      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 21 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
   },
 };
 
@@ -806,14 +830,14 @@ export const featuredSlugs = ["nasa-mission-rag", "agentsville-trip-planner", "t
 
 /** Filter groups for the AI projects on /work (compact data projects are listed separately). */
 export const projectGroups: Record<string, string[]> = {
-  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "agentic-project-management", "agentsville-trip-planner", "transformer-semantic-retrieval"],
+  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "udaplay-research-agent", "agentic-project-management", "agentsville-trip-planner", "transformer-semantic-retrieval"],
   "Deep learning & vision": ["handwritten-captcha-generator", "diabetes-risk-prediction", "landmark-classification", "cifar10-image-classifier"],
   "Classic ML": ["identify-customer-segments", "finding-donors-charityml"],
   "Responsible AI": ["ai-ethics-budget-prediction"],
 };
 
 /** The date the site's content last changed; used in the sitemap. Bump it when you edit content. */
-export const contentUpdated = "2026-12-13";
+export const contentUpdated = "2026-12-14";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pascalegbenda.com").replace(/\/$/, "");
 
