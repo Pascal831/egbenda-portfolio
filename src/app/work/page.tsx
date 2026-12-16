@@ -20,7 +20,7 @@ export default function Work() {
           {profile.projects.length} projects, each with a measured result.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted">
-          Built during my master&apos;s in AI (Udacity × Woolf) and five Udacity Nanodegrees. Open any project for the full
+          Built during my master&apos;s in AI (Udacity × Woolf) and six Udacity Nanodegrees. Open any project for the full
           case study and code.
         </p>
         <div className="mt-12">
