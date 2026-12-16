@@ -1,6 +1,6 @@
 # Beaver's Choice Paper Company: A Multi-Agent Sales Team
 
-The capstone project of my Udacity Agentic AI Nanodegree. Five agents handle a paper supplier's customer requests end to end: they check stock and reorder from suppliers, quote prices with bulk discounts, record the sale, and write the reply to the customer. A fifth agent reviews the business at the end of the run.
+A project from my Udacity Agentic AI Nanodegree. Four agents handle a paper supplier's customer requests end to end: they check stock and reorder from suppliers, quote prices with bulk discounts, record the sale, and write the reply to the customer. A fifth agent reviews the business at the end of the run.
 
 - **Program:** Udacity Agentic AI Nanodegree ([certificate](https://www.udacity.com/certificate/e/6c3306e6-eb4e-11f1-b56b-b37211962875))
 - **Completed:** Dec 2026
