@@ -87,7 +87,7 @@ export const profile = {
     /** Keep it to one sentence about the outcome you create, not the tools you use. */
     headline: "Practical AI, built with an IT professional's discipline.",
     intro:
-      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 21 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
+      "After ten years running IT in healthcare, government and industry, I'm completing a master's in Artificial Intelligence (Udacity × Woolf). I've built 22 evaluated projects, from a RAG assistant over NASA mission records to an agent that checks and revises its own travel plans. I'm looking for an AI role.",
     /** Three hand-picked results for the hero, each linking to its case study. */
     highlights: [
       { slug: "nasa-mission-rag", value: "0.52 → 0.78", label: "answers grounded in their sources (faithfulness)" },
@@ -102,7 +102,7 @@ export const profile = {
       "I've worked in IT since 2016. In Sierra Leone I led service desks and support teams at Socfin Agricultural Company, the Sierra Leone Ports Authority, the Directorate of Science, Technology & Innovation and the National Communications Authority, the country's telecom regulator. Since January 2025 I've supported healthcare staff as an IT Support Technician at Acadia Healthcare in St. Paul, MN. Over those years my work grew from keeping systems running to deploying and testing new ones across various sites.",
       "My transition into Artificial Intelligence is not a career departure but a strategic evolution. Drawing on my background in information technology, cloud computing, cybersecurity, and digital transformation, I am focused on building intelligent, secure, and human-centered solutions that address real-world challenges.",
       "My mission is to bridge technology, human needs, and organizational transformation through responsible AI — moving beyond managing technology to creating intelligent systems that empower people, drive innovation, and deliver meaningful, lasting impact.",
-      "To make the move properly, I'm completing a master's in AI and finished five Udacity Nanodegrees in 2026. What I add to an AI team is production habits: measuring results honestly, testing before release, documenting clearly and explaining trade-offs to people who aren't technical.",
+      "To make the move properly, I'm completing a master's in AI and finished six Udacity Nanodegrees in 2026. What I add to an AI team is production habits: measuring results honestly, testing before release, documenting clearly and explaining trade-offs to people who aren't technical.",
     ],
     /** Three short differentiators. Each should be provable from your projects or experience. */
     principles: [
@@ -118,8 +118,8 @@ export const profile = {
       { year: "2018", text: "Led application deployment and testing across various remote offices for the Directorate of Science, Technology & Innovation" },
       { year: "2021", text: "Led IT service desk operations at the National Communications Authority and cut service disruptions by 25%" },
       { year: "2025", text: "Joined Acadia Healthcare in St. Paul, MN as an IT Support Technician" },
-      { year: "2026", text: "Completed five Udacity Nanodegrees in AI and data, and earned CompTIA A+ and Security+" },
-      { year: "Now", text: "Pursuing a master's in AI with Udacity and Woolf, taking the Agentic AI Nanodegree and moving into an AI role" },
+      { year: "2026", text: "Completed six Udacity Nanodegrees in AI and data, including Agentic AI, and earned CompTIA A+ and Security+" },
+      { year: "Now", text: "Pursuing a master's in AI with Udacity and Woolf and moving into an AI role" },
     ],
   },
 
@@ -248,12 +248,36 @@ export const profile = {
       links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/teaching-llm-to-count" },
     },
     {
+      slug: "paper-company-sales-team",
+      title: "Multi-Agent Sales Team for a Paper Company",
+      tagline: "Capstone: five agents that check stock, reorder from suppliers, quote, sell and reply to customers",
+      category: "Agentic AI",
+      date: "Dec 2026",
+      context: "Nanodegree capstone · Agentic AI",
+      problem:
+        "Beaver's Choice, a paper supplier, answers every customer request by hand: checking stock, reordering from suppliers, pricing the order and recording the sale. The goal was a team of at most five agents that does this end to end, keeps the books exact, never promises a delivery it can't make, and explains every declined item to the customer.",
+      methodology: [
+        "Designed five agents with no overlapping duties on smolagents and gpt-4o-mini: an Orchestrator that delegates in a fixed order, Inventory, Quoting and Sales agents, and a Business Advisor that reviews the business after the last request.",
+        "Let the LLMs decide which step to run and explain the outcome, while the tools hold the business rules (catalog mapping, stock, supplier lead times, discounts, transactions). Early tests showed the model mistyped item names and miscounted totals, so prices, stock and cash are computed in code.",
+        "Shared structured order data between agents through a per-request \"blackboard\" instead of re-typed numbers, and made the sale and restock tools idempotent, with a fallback that completes any step an agent skips so the database stays consistent.",
+        "Encoded the rules: bulk discounts of 5%, 10% and 15% from 500, 1,000 and 5,000 units; restocks only if the supplier arrives before the customer's deadline and cash stays above a $5,000 reserve.",
+      ],
+      technologies: ["Python", "smolagents", "OpenAI API", "Multi-agent orchestration", "Tool calling", "SQLite / SQLAlchemy", "pandas"],
+      outcomes: [
+        "Processed all 20 sample requests: 17 changed the cash balance, 3 orders were fully filled, 14 partly filled and 3 declined, each declined item with a specific reason.",
+        "Recorded $12,756 in sales; total assets rose from $50,000 to $53,648, and every quoted total matched the cash change in the results file.",
+        "Declined orders that a restock couldn't meet in time (a 7-day restock against a 3-day deadline) instead of promising a late delivery, and the Business Advisor recommended more A4 stock and a wider range from the run's own data.",
+      ],
+      metric: { value: "17 / 20", label: "customer requests turned into sales" },
+      links: { repo: "https://github.com/Pascal831/egbenda-portfolio/tree/main/projects/paper-company-sales-team" },
+    },
+    {
       slug: "udaplay-research-agent",
       title: "UdaPlay: AI Research Agent for Video Games",
       tagline: "An agent that answers from its own game database, checks whether that's enough, and searches the web when it isn't",
       category: "Agentic AI",
       date: "Dec 2026",
-      context: "Nanodegree project · Agentic AI (in progress)",
+      context: "Nanodegree project · Agentic AI",
       problem:
         "A research assistant for the video game industry has to answer questions about release dates, platforms and publishers accurately. A local knowledge base is fast and trustworthy but limited, and the web covers everything but is noisy. The goal was an agent that uses its own data first, recognizes when that data can't answer the question, and only then searches the web, citing its source either way.",
       methodology: [
@@ -277,7 +301,7 @@ export const profile = {
       tagline: "A team of AI agents that turns a product spec into user stories, features and engineering tasks",
       category: "Agentic AI",
       date: "Dec 2026",
-      context: "Nanodegree project · Agentic AI (in progress)",
+      context: "Nanodegree project · Agentic AI",
       problem:
         "Turning a product spec into a development plan is slow, repetitive work for a technical project manager: write the user stories, group them into features, then break them into engineering tasks. The goal was a reusable library of AI agents, and a general-purpose workflow built from it, that produces that plan for any product, piloted on an Email Router that triages customer support email.",
       methodology: [
@@ -301,7 +325,7 @@ export const profile = {
       tagline: "An agent that plans a trip, checks its own work, and revises it from feedback",
       category: "Agentic AI",
       date: "Nov 2026",
-      context: "Nanodegree project · Agentic AI (in progress)",
+      context: "Nanodegree project · Agentic AI",
       problem:
         "Two travelers with different interests, a $130 budget and three days in AgentsVille. A single LLM prompt can write a plausible itinerary, but it will happily invent events, miscount costs or book an outdoor show in the rain. The goal was an assistant whose plan is grounded in real event and weather data, and that can prove it meets every constraint.",
       methodology: [
@@ -736,7 +760,8 @@ export const profile = {
     {
       name: "Agentic AI Nanodegree",
       issuer: "Udacity",
-      date: "In progress",
+      date: "Dec 2026",
+      href: "https://www.udacity.com/certificate/e/6c3306e6-eb4e-11f1-b56b-b37211962875",
       track: "AI & data",
     },
     {
@@ -821,7 +846,7 @@ export const profile = {
   seo: {
     title: "Pascal Egbenda — AI Practitioner: LLM Apps, RAG & Agents",
     description:
-      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 21 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
+      "AI practitioner with 10 years in IT. Master's in AI (Udacity × Woolf). 22 evaluated projects in RAG, agents, LLM fine-tuning and deep learning, with code.",
   },
 };
 
@@ -830,14 +855,14 @@ export const featuredSlugs = ["nasa-mission-rag", "agentsville-trip-planner", "t
 
 /** Filter groups for the AI projects on /work (compact data projects are listed separately). */
 export const projectGroups: Record<string, string[]> = {
-  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "udaplay-research-agent", "agentic-project-management", "agentsville-trip-planner", "transformer-semantic-retrieval"],
+  "LLM apps & agents": ["nasa-mission-rag", "omnitrainer", "teaching-llm-to-count", "paper-company-sales-team", "udaplay-research-agent", "agentic-project-management", "agentsville-trip-planner", "transformer-semantic-retrieval"],
   "Deep learning & vision": ["handwritten-captcha-generator", "diabetes-risk-prediction", "landmark-classification", "cifar10-image-classifier"],
   "Classic ML": ["identify-customer-segments", "finding-donors-charityml"],
   "Responsible AI": ["ai-ethics-budget-prediction"],
 };
 
 /** The date the site's content last changed; used in the sitemap. Bump it when you edit content. */
-export const contentUpdated = "2026-12-14";
+export const contentUpdated = "2026-12-16";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.pascalegbenda.com").replace(/\/$/, "");
 

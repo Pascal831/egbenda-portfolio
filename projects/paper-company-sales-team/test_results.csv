@@ -1,0 +1,166 @@
+request_id,request_date,cash_balance,inventory_value,response,order_status,amount_charged
+1,2025-04-01,45124.7,4875.3,"Good news - your order is confirmed.
+Items confirmed:
+- Glossy paper: 200 units x $0.20 = $40.00 (bulk discounts start at 500 units)
+- Cardstock: 100 units x $0.15 = $15.00 (bulk discounts start at 500 units)
+- Colored paper: 100 units x $0.10 = $10.00 (bulk discounts start at 500 units)
+Subtotal $65.00; bulk discounts -$0.00. Total due: $65.00.
+Estimated delivery: 2025-04-02 (before your 2025-04-15 deadline).",fulfilled,65.0
+2,2025-04-03,45124.7,4875.3,"We're sorry - we are unable to fulfil this order.
+Items we could not include:
+- 500 sheets colorful poster paper: We don't currently stock poster paper.
+- 300 roll streamers: We don't currently stock party streamers.
+- 200 balloons: 'balloons' is not part of our product range.
+Please contact us if you would like an alternative product or a later delivery date.",not_fulfilled,0.0
+3,2025-04-04,48374.76,4875.2,"Your order is partially confirmed - details below.
+Items confirmed:
+- A4 paper: 10,000 units x $0.05 = $500.00 less 15% bulk discount = $425.00
+- A4 paper: 250,000 units (500 reams = 250,000 sheets) x $0.05 = $12,500.00 less 15% bulk discount = $10,625.00
+Subtotal $13,000.00; bulk discounts -$1,950.00. Total due: $11,050.00.
+Estimated delivery: 2025-04-11 (before your 2025-04-15 deadline).
+Items we could not include:
+- 5,000 sheets A3 paper: 'A3 paper' is not part of our product range.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,11050.0
+4,2025-04-05,48423.17,4845.349999999999,"Good news - your order is confirmed.
+Items confirmed:
+- Cardstock: 500 units x $0.15 = $75.00 less 5% bulk discount = $71.25
+- A4 paper: 250 units x $0.05 = $12.50 (bulk discounts start at 500 units)
+Subtotal $87.50; bulk discounts -$3.75; rounded down by $0.75 in your favour. Total due: $83.00.
+Estimated delivery: 2025-04-09 (before your 2025-04-15 deadline).",fulfilled,83.0
+5,2025-04-05,48488.17,4795.349999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- Colored paper: 500 units x $0.10 = $50.00 less 5% bulk discount = $47.50
+- Cardstock: 300 units x $0.15 = $45.00 (bulk discounts start at 500 units)
+Subtotal $95.00; bulk discounts -$2.50; rounded down by $0.50 in your favour. Total due: $92.00.
+Estimated delivery: 2025-04-09 (before your 2025-04-15 deadline).
+Items we could not include:
+- 200 rolls decorative washi tape: We don't currently stock decorative adhesive tape (washi tape).
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,92.0
+6,2025-04-06,48506.17,4795.349999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- A4 paper: 300 units x $0.05 = $15.00 (bulk discounts start at 500 units)
+- Cardstock: 200 units x $0.15 = $30.00 (bulk discounts start at 500 units)
+Subtotal $45.00; bulk discounts -$0.00. Total due: $45.00.
+Estimated delivery: 2025-04-10 (before your 2025-04-15 deadline).
+Items we could not include:
+- 500 sheets colorful construction paper: We don't currently stock construction paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,45.0
+7,2025-04-07,48864.33,4476.75,"Your order is partially confirmed - details below.
+Items confirmed:
+- Glossy paper: 500 units x $0.20 = $100.00 less 5% bulk discount = $95.00
+- Large poster paper (24x36 inches): 300 units x $1.00 = $300.00 (bulk discounts start at 500 units)
+- Cardstock: 200 units x $0.15 = $30.00 (bulk discounts start at 500 units)
+Subtotal $430.00; bulk discounts -$5.00. Total due: $425.00.
+Estimated delivery: 2025-04-11 (before your 2025-04-15 deadline).
+Items we could not include:
+- 1000 sheets matte A3 paper: We don't currently stock matte paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,425.0
+8,2025-04-07,48953.45,4486.549999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- Glossy paper: 500 units x $0.20 = $100.00 less 5% bulk discount = $95.00
+- Colored paper: 2,000 units x $0.10 = $200.00 less 10% bulk discount = $180.00
+Subtotal $300.00; bulk discounts -$25.00. Total due: $275.00.
+Estimated delivery: 2025-04-14 (before your 2025-04-15 deadline).
+Items we could not include:
+- 1000 sheets A4 matte paper: We don't currently stock matte paper.
+- 3000 sheets A4 recycled paper: We don't currently stock recycled paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,275.0
+9,2025-04-07,48977.45,4466.549999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- A4 paper: 200 units x $0.05 = $10.00 (bulk discounts start at 500 units)
+- Glossy paper: 100 units x $0.20 = $20.00 (bulk discounts start at 500 units)
+Subtotal $30.00; bulk discounts -$0.00. Total due: $30.00.
+Estimated delivery: 2025-04-08 (before your 2025-04-10 deadline).
+Items we could not include:
+- 50 packets 100% recycled kraft paper envelopes: We don't currently stock envelopes.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,30.0
+13,2025-04-08,48989.45,4466.549999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- Cardstock: 200 units x $0.15 = $30.00 (bulk discounts start at 500 units)
+Subtotal $30.00; bulk discounts -$0.00. Total due: $30.00.
+Estimated delivery: 2025-04-09 (before your 2025-04-10 deadline).
+Items we could not include:
+- 500 sheets A4 printing paper: We do not have enough A4 paper in stock and a supplier restock would only arrive on 2025-04-12, after your 2025-04-10 deadline.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,30.0
+12,2025-04-08,49009.45,4466.549999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- Cardstock: 200 units x $0.15 = $30.00 (bulk discounts start at 500 units)
+- A4 paper: 500 units x $0.05 = $25.00 less 5% bulk discount = $23.75
+Subtotal $55.00; bulk discounts -$1.25; rounded down by $0.75 in your favour. Total due: $53.00.
+Estimated delivery: 2025-04-12 (before your 2025-04-15 deadline).
+Items we could not include:
+- 100 paper napkins: We don't currently stock paper napkins.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,53.0
+10,2025-04-08,49050.45,4486.549999999999,"Good news - your order is confirmed.
+Items confirmed:
+- Glossy paper: 500 units x $0.20 = $100.00 less 5% bulk discount = $95.00
+- Cardstock: 300 units x $0.15 = $45.00 (bulk discounts start at 500 units)
+Subtotal $145.00; bulk discounts -$5.00. Total due: $140.00.
+Estimated delivery: 2025-04-12 (before your 2025-04-15 deadline).",fulfilled,140.0
+11,2025-04-08,49085.45,4486.549999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- Glossy paper: 500 units x $0.20 = $100.00 less 5% bulk discount = $95.00
+Subtotal $100.00; bulk discounts -$5.00. Total due: $95.00.
+Estimated delivery: 2025-04-12 (before your 2025-04-15 deadline).
+Items we could not include:
+- 300 sheets A4 matte paper: We don't currently stock matte paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,95.0
+14,2025-04-09,49111.45,4486.549999999999,"Your order is partially confirmed - details below.
+Items confirmed:
+- Cardstock: 500 units x $0.15 = $75.00 less 5% bulk discount = $71.25
+Subtotal $75.00; bulk discounts -$3.75; rounded down by $0.25 in your favour. Total due: $71.00.
+Estimated delivery: 2025-04-13 (before your 2025-04-15 deadline).
+Items we could not include:
+- 5,000 sheets A4 paper: We do not have enough A4 paper in stock and a supplier restock would only arrive on 2025-04-16, after your 2025-04-15 deadline.
+- 2,000 sheets poster paper in various colors: We don't currently stock poster paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,71.0
+15,2025-04-12,49111.45,4486.549999999999,"We're sorry - we are unable to fulfil this order.
+Items we could not include:
+- 10,000 sheets A4 white paper: We do not have enough A4 paper in stock and a supplier restock would only arrive on 2025-04-19, after your 2025-04-15 deadline.
+- 5,000 sheets A3 colored paper (assorted colors): We do not have enough Colored paper in stock and a supplier restock would only arrive on 2025-04-19, after your 2025-04-15 deadline.
+- 500 reams cardboard for signage: 'cardboard for signage' is not part of our product range.
+Please contact us if you would like an alternative product or a later delivery date.",not_fulfilled,0.0
+16,2025-04-13,49211.45,4386.55,"Your order is partially confirmed - details below.
+Items confirmed:
+- Large poster paper (24x36 inches): 100 units x $1.00 = $100.00 (bulk discounts start at 500 units)
+Subtotal $100.00; bulk discounts -$0.00. Total due: $100.00.
+Estimated delivery: 2025-04-14 (before your 2025-04-15 deadline).
+Items we could not include:
+- 500 sheets A4 printer paper: We do not have enough A4 paper in stock and a supplier restock would only arrive on 2025-04-17, after your 2025-04-15 deadline.
+- 200 sheets colorful construction paper: We don't currently stock construction paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,100.0
+17,2025-04-14,49258.45,4336.55,"Your order is partially confirmed - details below.
+Items confirmed:
+- Paper plates: 500 units x $0.10 = $50.00 less 5% bulk discount = $47.50
+Subtotal $50.00; bulk discounts -$2.50; rounded down by $0.50 in your favour. Total due: $47.00.
+Estimated delivery: 2025-04-15 (before your 2025-04-15 deadline).
+Items we could not include:
+- 1000 sheets A4 white printer paper: We do not have enough A4 paper in stock and a supplier restock would only arrive on 2025-04-18, after your 2025-04-15 deadline.
+- 500 sheets A3 colored paper (assorted colors): We do not have enough Colored paper in stock and a supplier restock would only arrive on 2025-04-18, after your 2025-04-15 deadline.
+- 2000 table napkins (white): We don't currently stock paper napkins.
+- 1000 paper cups (biodegradable): We don't currently stock paper cups.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,47.0
+18,2025-04-14,49266.45,4336.55,"Your order is partially confirmed - details below.
+Items confirmed:
+- Colored paper: 200 units x $0.10 = $20.00 (bulk discounts start at 500 units)
+Subtotal $20.00; bulk discounts -$0.00. Total due: $20.00.
+Estimated delivery: 2025-04-15 (before your 2025-04-15 deadline).
+Items we could not include:
+- 500 sheets high-quality white cardstock: We do not have enough Cardstock in stock and a supplier restock would only arrive on 2025-04-18, after your 2025-04-15 deadline.
+- 1000 sheets standard printing paper: We do not have enough A4 paper in stock and a supplier restock would only arrive on 2025-04-18, after your 2025-04-15 deadline.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,20.0
+19,2025-04-15,49311.45,4336.55,"Your order is partially confirmed - details below.
+Items confirmed:
+- Cardstock: 1,000 units x $0.15 = $150.00 less 10% bulk discount = $135.00
+Subtotal $150.00; bulk discounts -$15.00. Total due: $135.00.
+Estimated delivery: 2025-04-19 (before your 2025-04-20 deadline).
+Items we could not include:
+- 2000 sheets A4 glossy paper: We do not have enough Glossy paper in stock and a supplier restock would only arrive on 2025-04-22, after your 2025-04-20 deadline.
+- 1500 sheets A3 matte paper: We don't currently stock matte paper.
+Please contact us if you would like an alternative product or a later delivery date.",partially_fulfilled,135.0
+20,2025-04-17,49311.45,4336.55,"We're sorry - we are unable to fulfil this order.
+Items we could not include:
+- 5,000 flyers: We don't currently stock flyers.
+- 2,000 posters: 'posters' is not part of our product range.
+- 10,000 tickets: 'tickets' is not part of our product range.
+Please contact us if you would like an alternative product or a later delivery date.",not_fulfilled,0.0
