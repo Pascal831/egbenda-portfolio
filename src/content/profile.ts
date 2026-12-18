@@ -250,10 +250,10 @@ export const profile = {
     {
       slug: "paper-company-sales-team",
       title: "Multi-Agent Sales Team for a Paper Company",
-      tagline: "Capstone: five agents that check stock, reorder from suppliers, quote, sell and reply to customers",
+      tagline: "Five agents that check stock, reorder from suppliers, quote, sell and reply to customers",
       category: "Agentic AI",
       date: "Dec 2026",
-      context: "Nanodegree capstone · Agentic AI",
+      context: "Nanodegree project · Agentic AI",
       problem:
         "Beaver's Choice, a paper supplier, answers every customer request by hand: checking stock, reordering from suppliers, pricing the order and recording the sale. The goal was a team of at most five agents that does this end to end, keeps the books exact, never promises a delivery it can't make, and explains every declined item to the customer.",
       methodology: [
